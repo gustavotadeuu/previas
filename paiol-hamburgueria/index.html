@@ -269,7 +269,7 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin-top:12px}
  <div class="wrap">
   <div class="head"><div><div class="kicker">Fotos</div><h2>Direto do Instagram</h2></div><p>Novidades, promoções e sorteios da Paiol.</p></div>
   <div class="fotos"><figure class=""><img src="img/post-chegou.jpg" alt="Post Chegou o Paiol" loading="lazy"></figure><figure class=""><img src="img/post-sorteio.jpg" alt="Post do sorteio da Paiol" loading="lazy"></figure><figure class=""><img src="img/post-expo.jpg" alt="Post da Paiol na ExpoCatalão" loading="lazy"></figure></div>
-  <p class="fonte">Imagens publicadas no Instagram @paiol_hamburgueria.</p>
+  <p class="fonte">Fotos publicadas no Instagram de Paiol Hamburgueria.</p>
  </div>
 </section>
 
@@ -353,7 +353,7 @@ function renderMenu(){
  if(LOJA.avisoCardapio)h+='<div class="alert">'+LOJA.avisoCardapio+'</div>';
  MENU.forEach(c=>{
   const fold=MENU.reduce((a,x)=>a+x.itens.length,0)>0;
-  if(fold){const ps=c.itens.map(i=>i.preco).filter(p=>p!=null),mn=ps.length?Math.min(...ps):null,ci=MENU.indexOf(c),aberta=0,n=c.nome.toLowerCase(),ic=/combo/.test(n)?'🍔🍟':/dog/.test(n)?'🌭':/burg|lanche|sanduí/.test(n)?'🍔':/pizza/.test(n)?'🍕':/bebida|refri|suco|cerve|hidrat|drink/.test(n)?'🥤':/sobremes|doce|adoç/.test(n)?'🍰':/petisc|porç|batata/.test(n)?'🍟':/promo/.test(n)?'🔥':'🍽️';
+  if(fold){const ps=c.itens.map(i=>i.preco).filter(p=>p!=null),mn=ps.length?Math.min(...ps):null,ci=MENU.indexOf(c),aberta=0,n=c.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),ic=/combo/.test(n)?'🍔🍟':/dog/.test(n)?'🌭':/burg|lanche|sanduí/.test(n)?'🍔':/pizza/.test(n)?'🍕':/marmit|prato|almoc/.test(n)?'🍱':/bebida|refri|suco|cerve|hidrat|drink/.test(n)?'🥤':/sobremes|doce|adoç/.test(n)?'🍰':/petisc|porç|batata/.test(n)?'🍟':/promo/.test(n)?'🔥':'🍽️';
    h+='<details class="cat" id="cat-'+slug(c.nome)+'"'+(ci==(aberta<0?0:aberta)?' open':'')+'><summary><span class="ic" aria-hidden="true">'+ic+'</span><span class="tt"><h3>'+esc(c.nome)+'</h3><small>'+c.itens.length+(c.itens.length==1?' opção':' opções')+(mn!=null?' · a partir de '+brl(mn):'')+'</small></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="body">'+(c.nota?'<p class="note">'+esc(c.nota)+'</p>':'')+'<div class="grid">';}
   else h+='<div class="cat" id="cat-'+slug(c.nome)+'"><h3>'+esc(c.nome)+'</h3>'+(c.nota?'<p class="note">'+esc(c.nota)+'</p>':'')+'<div class="grid">';
   c.itens.forEach(it=>{
