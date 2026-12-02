@@ -94,6 +94,22 @@ section{padding:64px 0}
 .cats a{flex:none;padding:10px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.92rem}
 .cats a.on{background:var(--c1);border-color:var(--c1);color:#fff}
 .cat{margin-top:28px}
+details.cat{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 4px);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .2s}
+details.cat[open]{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;user-select:none}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary::after,details.cat>summary::before{content:none!important;display:none!important}
+details.cat>summary .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:1.55rem;line-height:1}
+details.cat>summary .tt{flex:1;min-width:0}
+details.cat>summary h3{margin:0;font-size:1.35rem;line-height:1.1}
+details.cat>summary small{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+details.cat>summary .chev{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s,background .2s}
+details.cat[open]>summary .chev{transform:rotate(180deg);background:var(--c2);border-color:var(--c2);color:var(--c2-ink)}
+details.cat>summary:hover .chev{background:var(--bg)}
+details.cat .body{padding:0 18px 18px;border-top:1px solid var(--line);padding-top:16px;animation:abre .25s ease}
+@keyframes abre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){details.cat .body{animation:none}details.cat>summary .chev{transition:none}}
+details.cat .item{background:var(--bg)}
 .cat h3{font-size:1.6rem;margin-bottom:4px;color:var(--ink);text-transform:uppercase}
 .cat .note{color:var(--muted);font-size:.92rem;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -344,7 +360,10 @@ function renderMenu(){
  let h='<nav class="cats" aria-label="Categorias">'+MENU.map(c=>'<a href="#cardapio/'+slug(c.nome)+'" data-cat="'+slug(c.nome)+'">'+esc(c.nome)+'</a>').join('')+'</nav>';
  if(LOJA.avisoCardapio)h+='<div class="alert">'+LOJA.avisoCardapio+'</div>';
  MENU.forEach(c=>{
-  h+='<div class="cat" id="cat-'+slug(c.nome)+'"><h3>'+esc(c.nome)+'</h3>'+(c.nota?'<p class="note">'+esc(c.nota)+'</p>':'')+'<div class="grid">';
+  const fold=MENU.reduce((a,x)=>a+x.itens.length,0)>12;
+  if(fold){const ps=c.itens.map(i=>i.preco).filter(p=>p!=null),mn=ps.length?Math.min(...ps):null,ci=MENU.indexOf(c),aberta=MENU.findIndex(x=>x.itens.length>=3),n=c.nome.toLowerCase(),ic=/combo/.test(n)?'🍔🍟':/dog/.test(n)?'🌭':/burg|lanche|sanduí/.test(n)?'🍔':/pizza/.test(n)?'🍕':/bebida|refri|suco|cerve|hidrat|drink/.test(n)?'🥤':/sobremes|doce|adoç/.test(n)?'🍰':/petisc|porç|batata/.test(n)?'🍟':/promo/.test(n)?'🔥':'🍽️';
+   h+='<details class="cat" id="cat-'+slug(c.nome)+'"'+(ci==(aberta<0?0:aberta)?' open':'')+'><summary><span class="ic" aria-hidden="true">'+ic+'</span><span class="tt"><h3>'+esc(c.nome)+'</h3><small>'+c.itens.length+(c.itens.length==1?' opção':' opções')+(mn!=null?' · a partir de '+brl(mn):'')+'</small></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="body">'+(c.nota?'<p class="note">'+esc(c.nota)+'</p>':'')+'<div class="grid">';}
+  else h+='<div class="cat" id="cat-'+slug(c.nome)+'"><h3>'+esc(c.nome)+'</h3>'+(c.nota?'<p class="note">'+esc(c.nota)+'</p>':'')+'<div class="grid">';
   c.itens.forEach(it=>{
    const opts=it.opcoes||[{rot:'',preco:it.preco}];
    h+='<article class="item"><div class="tx"><h4>'+esc(it.nome)+'</h4>'+(it.desc?'<p>'+esc(it.desc)+'</p>':'')+'<div class="pr">';
@@ -352,7 +371,7 @@ function renderMenu(){
     if(o.preco!=null)h+='<span class="price">'+(o.rot?esc(o.rot)+': ':'')+brl(o.preco)+'</span>';
     h+='<button class="add'+(opts.length>1?' sm':'')+'" data-add="'+id+'" aria-label="Adicionar '+esc(ITENS[id].nome)+'">+ '+(o.rot&&o.preco==null?esc(o.rot):'Adicionar')+'<span class="q" hidden></span></button>'});
    h+='</div></div></article>'});
-  h+='</div></div>'});
+  h+=fold?'</div></div></details>':'</div></div>'});
  m.innerHTML=h;
  Object.keys(cart).forEach(k=>{if(!ITENS[k])delete cart[k]});
 }
@@ -419,7 +438,7 @@ function rota(){
  const h=decodeURIComponent(location.hash.slice(1));
  if(!h||h=='inicio'){setTitle('inicio');return}
  if(h=='pedido'){setTitle('pedido');abrir();return}
- if(h.startsWith('cardapio/')){const c=h.split('/')[1],el=document.getElementById('cat-'+c);
+ if(h.startsWith('cardapio/')){const c=h.split('/')[1],el=document.getElementById('cat-'+c);if(el&&el.tagName=='DETAILS')el.open=true;
   if(el){const cat=MENU.find(x=>slug(x.nome)==c);setTitle('cardapio','Cardápio: '+cat.nome);$$('.cats a').forEach(a=>a.classList.toggle('on',a.dataset.cat==c));requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}));return}}
  if(TIT[h]&&document.getElementById(h)){setTitle(h);return}
  setTitle('inicio','Página não encontrada');document.title='Página não encontrada | '+LOJA.nome;$('#nf').classList.add('on');
