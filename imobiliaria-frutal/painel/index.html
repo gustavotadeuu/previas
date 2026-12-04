@@ -107,6 +107,7 @@ a{color:inherit}
   </div></header>
   <main class="w">
     <nav class="abas" id="abas"></nav>
+    <div class="aviso-demo" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span>Quer ver como fica com clientes? Carregue exemplos fictícios.</span><span style="display:flex;gap:6px"><button class="btn b-vinho" id="exCarregar" type="button">Carregar clientes de exemplo</button><button class="btn b-linha" id="exLimpar" type="button">Limpar exemplos</button></span></div>
     <div class="aviso-demo">Prévia de demonstração: os cadastros feitos no site <b>neste mesmo navegador</b> aparecem aqui. Na versão final, chegam os cadastros de qualquer celular ou computador, com aviso para os corretores.</div>
     <div id="tela"></div>
   </main>
@@ -288,6 +289,31 @@ function telaNovo(){
   };
 }
 
+
+/* exemplos fictícios para demonstração (marcados com ex: no id) */
+function carregarExemplos(){
+  const h=3600e3,agora=Date.now(),id=n=>"ex"+n;
+  const fila=DB.get("fr_fila").filter(x=>!String(x.id).startsWith("ex"));
+  fila.push(
+    {id:id(1),nome:"Mariana Oliveira (exemplo)",tel:"(34) 99999-0001",email:"mariana@exemplo.com",objetivo:"Agendar uma visita",pagamento:"Financiamento",horario:"Tarde",canal:"WhatsApp",msg:"Aceita financiamento pela Caixa?",cod:"07",imovel:"Casa com 2 suítes",local:"Eldorado – Frutal",status:"aguardando",criado:agora-27*h},
+    {id:id(2),nome:"Carlos Henrique (exemplo)",tel:"(34) 99999-0002",email:"carlos@exemplo.com",objetivo:"Mais informações e fotos",pagamento:"À vista",horario:"Qualquer horário",canal:"Ligação",msg:"",cod:"02",imovel:"Casa no Gran Ville",local:"Gran Ville – Frutal",status:"aguardando",criado:agora-5*h},
+    {id:id(3),nome:"Juliana Souza (exemplo)",tel:"(34) 99999-0003",email:"juliana@exemplo.com",objetivo:"Fazer uma proposta",pagamento:"Permuta (troca)",horario:"Noite",canal:"WhatsApp",msg:"Tenho um apartamento para dar de entrada.",cod:"06",imovel:"Casa com piscina aquecida",local:"N. Sra. Aparecida – Frutal",status:"aguardando",criado:agora-40*60e3},
+    {id:id(4),nome:"Roberto Lima (exemplo)",tel:"(34) 99999-0004",email:"roberto@exemplo.com",objetivo:"Saber sobre financiamento",pagamento:"Financiamento",horario:"Manhã",canal:"E-mail",msg:"",cod:"10",imovel:"Alto dos Ipês",local:"Itapagipe – MG",status:"atendimento",criado:agora-30*h,atendido:agora-26*h},
+    {id:id(5),nome:"Fernanda Rocha (exemplo)",tel:"(34) 99999-0005",email:"fernanda@exemplo.com",objetivo:"Agendar uma visita",pagamento:"À vista",horario:"Tarde",canal:"WhatsApp",msg:"",cod:"03",imovel:"Casa no Centro, perto do lago",local:"Centro – Frutal",status:"concluido",criado:agora-72*h}
+  );
+  DB.set("fr_fila",fila);
+  const al=DB.get("fr_alertas").filter(x=>!String(x.id).startsWith("ex"));
+  al.push({id:id(6),nome:"Paulo Mendes (exemplo)",tel:"(34) 99999-0006",email:"paulo@exemplo.com",tipo:"Casa",valor:"500000",bairro:"",quartos:"2",criado:agora-50*h},
+          {id:id(7),nome:"Ana Clara (exemplo)",tel:"(34) 99999-0007",email:"ana@exemplo.com",tipo:"Terreno / lote",valor:"",bairro:"Itapagipe",quartos:"",criado:agora-8*h});
+  DB.set("fr_alertas",al);
+  const an=DB.get("fr_anuncios").filter(x=>!String(x.id).startsWith("ex"));
+  an.push({id:id(8),nome:"José Antônio (exemplo)",tel:"(34) 99999-0008",email:"jose@exemplo.com",fin:"Vender",tipo:"Casa",bairro:"Princesa Isabel, Frutal",valor:"R$ 420.000",desc:"3 quartos, 1 suíte, garagem para 2 carros. Aceita financiamento.",status:"novo",criado:agora-3*h});
+  DB.set("fr_anuncios",an);
+  toast("Clientes de exemplo carregados.");render();
+}
+function limparExemplos(){["fr_fila","fr_alertas","fr_anuncios"].forEach(k=>DB.set(k,DB.get(k).filter(x=>!String(x.id).startsWith("ex"))));toast("Exemplos removidos.");render()}
+document.getElementById("exCarregar").onclick=carregarExemplos;
+document.getElementById("exLimpar").onclick=limparExemplos;
 if(sessionStorage.getItem("fr_user")&&USERS[sessionStorage.getItem("fr_user")])entrar(sessionStorage.getItem("fr_user"));
 setInterval(()=>{if($("#app").style.display==="block"&&(aba==="fila")&&!document.querySelector("input:focus,select:focus"))render()},60000);
 window.addEventListener("storage",()=>{if($("#app").style.display==="block"&&aba!=="novo")render()});
