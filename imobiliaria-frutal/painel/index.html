@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | Imobiliária Frutal</title>
+<link rel="icon" href="../img/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#7a1626;--vinho-esc:#4f0e18;--creme:#f6f2ee;--tinta:#221a1b;--texto:#4b4345;--suave:#7c7375;--linha:#e7e0dd;--verde:#1f9d55;--amarelo:#c98a00;--vermelho:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--creme);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;color:var(--tinta);line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;padding:9px 14px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b-vinho{background:var(--vinho);color:#fff}.b-vinho:hover{background:var(--vinho-esc)}
+.b-zap{background:var(--verde);color:#fff}
+.b-linha{background:#fff;border:1px solid var(--linha);color:var(--tinta)}.b-linha:hover{border-color:var(--vinho);color:var(--vinho)}
+.b-perigo{background:#fff;border:1px solid #f1c9c9;color:var(--vermelho)}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{background:#fff;border-radius:16px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(34,26,27,.12);display:grid;gap:14px}
+.login img{height:64px;margin:0 auto 4px}
+.login h1{font-size:1.25rem;text-align:center}
+.login p{text-align:center;font-size:.86rem;color:var(--suave)}
+.campo{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:600;color:var(--tinta)}
+.campo input,.campo select,.campo textarea{border:1px solid var(--linha);border-radius:8px;padding:10px 12px;font-weight:400;background:#fff;width:100%}
+.campo textarea{min-height:90px;resize:vertical}
+.erro{color:var(--vermelho);font-size:.84rem;text-align:center;min-height:1.2em}
+.demo{background:var(--creme);border-radius:8px;padding:8px 10px;font-size:.8rem;text-align:center;color:var(--suave)}
+/* app */
+.app{display:none}
+.topo{background:var(--vinho-esc);color:#fff;position:sticky;top:0;z-index:10}
+.topo .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.topo .marca{display:flex;align-items:center;gap:10px}
+.topo .marca img{height:38px;background:#fff;border-radius:6px;padding:3px}
+.topo b{font-family:Montserrat;font-size:1rem}.topo small{display:block;opacity:.75;font-size:.75rem}
+.topo .sair{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.aba{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.aba.on{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.aba i{font-style:normal;background:rgba(0,0,0,.08);border-radius:999px;padding:0 8px;font-size:.78rem}
+.aba.on i{background:rgba(255,255,255,.22)}
+.aviso-demo{background:#fff7e0;border:1px solid #f0dca0;color:#6d5200;border-radius:10px;padding:10px 14px;font-size:.84rem;margin:12px 0}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.resumo div{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--linha)}
+.resumo b{display:block;font-family:Montserrat;font-size:1.5rem;color:var(--tinta)}
+.resumo span{font-size:.8rem;color:var(--suave)}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.barra h2{font-size:1.15rem}
+.barra select,.barra input{border:1px solid var(--linha);border-radius:8px;padding:8px 10px;background:#fff}
+.lista{display:grid;gap:10px;padding-bottom:40px}
+.item{background:#fff;border:1px solid var(--linha);border-left:5px solid var(--linha);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:44px 1.3fr 1.2fr 1fr auto;gap:14px;align-items:center}
+.item.verde{border-left-color:var(--verde)}.item.amarelo{border-left-color:var(--amarelo)}.item.vermelho{border-left-color:var(--vermelho)}
+.item.feito{opacity:.6}
+.num{width:40px;height:40px;border-radius:50%;background:var(--creme);display:grid;place-items:center;font-weight:800;font-family:Montserrat;color:var(--vinho)}
+.item h3{font-size:.98rem}
+.item .sub{font-size:.83rem;color:var(--suave);word-break:break-word}
+.item .tag{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;margin-top:4px}
+.t-aguardando{background:#fdecec;color:var(--vermelho)}.t-atendimento{background:#fff4d6;color:#8a5d00}.t-concluido{background:#e5f5ec;color:#15703d}.t-novo{background:#fdecec;color:var(--vermelho)}
+.espera{font-weight:700;font-size:.9rem}
+.verde .espera{color:var(--verde)}.amarelo .espera{color:var(--amarelo)}.vermelho .espera{color:var(--vermelho)}
+.acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.det{font-size:.84rem}
+.det div{margin-top:2px}
+.vazio{background:#fff;border:1px dashed var(--linha);border-radius:12px;padding:28px;text-align:center;color:var(--suave)}
+.imv{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 14px}
+.imv img{width:76px;height:58px;object-fit:cover;border-radius:8px;background:var(--creme)}
+.imv .link{font-size:.78rem;color:var(--suave);word-break:break-all}
+.cad{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.cad .full{grid-column:1/-1}
+.prev-fotos{display:flex;gap:8px;flex-wrap:wrap}.prev-fotos img{width:72px;height:54px;object-fit:cover;border-radius:6px}
+.result{background:#fff;border:2px solid var(--verde);border-radius:14px;padding:18px;margin-bottom:16px;display:none}
+.result.on{display:block}
+.result h3{margin-bottom:10px}
+.copia{display:flex;gap:8px;align-items:stretch;margin:6px 0 12px}
+.copia textarea,.copia input{flex:1;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;font-size:.84rem;background:var(--creme)}
+.copia textarea{min-height:92px}
+.rotulo{font-size:.8rem;font-weight:700;color:var(--tinta);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:8px;font-size:.88rem;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:900px){.item{grid-template-columns:40px 1fr;}.item .det,.item .acoes{grid-column:1/-1}.acoes{justify-content:flex-start}.resumo{grid-template-columns:repeat(2,1fr)}.cad{grid-template-columns:1fr}}
+@media(max-width:520px){.imv{grid-template-columns:60px 1fr}.imv .acoes{grid-column:1/-1}.imv img{width:60px;height:48px}}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <form id="fLogin">
+    <img src="../img/logo.webp" alt="Imobiliária Frutal">
+    <h1>Painel da Imobiliária</h1>
+    <p>Área restrita aos corretores.</p>
+    <label class="campo">Usuário<input name="u" autocomplete="username" required></label>
+    <label class="campo">Senha<input name="p" type="password" autocomplete="current-password" required></label>
+    <div class="erro" id="erro"></div>
+    <button class="btn b-vinho" type="submit">Entrar</button>
+    <div class="demo">Prévia para demonstração · usuário <b>frutal</b> · senha <b>frutal2026</b></div>
+  </form>
+</section>
+
+<div class="app" id="app">
+  <header class="topo"><div class="w">
+    <div class="marca"><img src="../img/logo.webp" alt=""><div><b>Painel · Imobiliária Frutal</b><small id="ola">Olá!</small></div></div>
+    <div style="display:flex;gap:8px"><a class="btn sair" href="../" target="_blank">Ver site</a><button class="btn sair" id="sair">Sair</button></div>
+  </div></header>
+  <main class="w">
+    <nav class="abas" id="abas"></nav>
+    <div class="aviso-demo">Prévia de demonstração: os cadastros feitos no site <b>neste mesmo navegador</b> aparecem aqui. Na versão final, chegam os cadastros de qualquer celular ou computador, com aviso para os corretores.</div>
+    <div id="tela"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG="../img/", PORTAL=IMG+"logo.webp", IPES=IMG+"logo.webp";
+const IMOVEIS = [
+  { cod:"01", titulo:"Casa com piscina aquecida", tipo:"Casa", local:"Próx. Parque dos Lagos – Frutal", preco:1200000, destaque:true,
+    dados:["3 suítes","Piscina aquecida","Cozinha gourmet","Garagem 2 caminhonetes"], fotos:[IMG+"i0-parque-dos-lagos.webp"] },
+  { cod:"02", titulo:"Casa no Gran Ville", tipo:"Casa", local:"Gran Ville – Frutal", preco:900000, destaque:true,
+    dados:["3 quartos","Piscina","215 m² construídos","Garagem 4 carros"], fotos:[IMG+"i1-gran-ville.webp"] },
+  { cod:"03", titulo:"Casa no Centro, perto do lago", tipo:"Casa", local:"Centro – Frutal (200 m do Vila Park)", preco:650000,
+    dados:["3 quartos","Suíte master c/ closet","Área gourmet","3 vagas"], fotos:[IMG+"i5-centro-lago.webp"] },
+  { cod:"04", titulo:"Casa com área gourmet completa", tipo:"Casa", local:"Frutal – MG", preco:750000,
+    dados:["3 quartos","Área gourmet","Energia solar","Garagem 2 carros"], fotos:[IMG+"i4-casa-750.webp"] },
+  { cod:"05", titulo:"Casa alto padrão", tipo:"Casa", local:"Residencial das Américas – Frutal", preco:560000,
+    dados:["3 quartos","≈220 m² construídos","Terreno 250 m²","Garagem 3 carros"], fotos:[IMG+"i8-residencial-americas.webp"] },
+  { cod:"06", titulo:"Casa com piscina aquecida", tipo:"Casa", local:"N. Sra. Aparecida – Frutal", preco:460000,
+    dados:["4 quartos","3 banheiros","Piscina aquecida","Energia solar"], fotos:[IMG+"i3-nossa-senhora-aparecida.webp"] },
+  { cod:"07", titulo:"Casa com 2 suítes", tipo:"Casa", local:"Eldorado – Frutal (próx. Av. José de Alencar)", preco:390000,
+    dados:["2 suítes","Área gourmet","112 m² construídos","Aceita financiamento"], fotos:[IMG+"i2-eldorado.webp"] },
+  { cod:"08", titulo:"Casa com varanda gourmet", tipo:"Casa", local:"Princesa Isabel – Frutal", preco:350000,
+    dados:["2 quartos","Cozinha planejada","Churrasqueira","Portões eletrônicos"], fotos:[IMG+"i7-princesa-isabel.webp"] },
+  { cod:"09", titulo:"Portal do Paraíso", tipo:"Loteamento", local:"Fronteira – MG", preco:null, destaque:true,
+    dados:["Loteamento","Consulte condições"], fotos:[PORTAL], banner:PORTAL, resumo:"Loteamento em Fronteira. Consulte valores e condições." },
+  { cod:"10", titulo:"Alto dos Ipês", tipo:"Loteamento", local:"Itapagipe – MG", preco:54900, aPartir:true, destaque:true,
+    dados:["Loteamento","135 m²"], fotos:[IPES], banner:IPES, resumo:"Loteamento em Itapagipe, a partir de R$ 54.900." }
+];
+const SITE=new URL("../",location.href).href;
+const ZAP="5534999741188";
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const precoTxt=i=>i.preco==null?"Consulte":(i.aPartir?"A partir de ":"")+brl(i.preco);
+const slugify=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slugDe=i=>slugify(i.titulo+" "+i.local.split(/[–(]/)[0]);
+const urlDe=i=>SITE+"#"+slugDe(i);
+const zapCli=(tel,m)=>{let d=String(tel).replace(/\D/g,"");if(d.length<=11)d="55"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(m)};
+const zapImovel=i=>"https://wa.me/"+ZAP+"?text="+encodeURIComponent(`Olá, Imobiliária Frutal! Vi o imóvel cód. ${i.cod} – ${i.titulo} (${i.local}) e gostaria de mais informações.`);
+const DB={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Sem espaço para salvar. Use fotos menores.");return false}}};
+const todos=()=>[...IMOVEIS,...DB.get("fr_novos").filter(n=>!IMOVEIS.some(x=>x.cod===n.cod))];
+const primeiro=n=>String(n||"").trim().split(/\s+/)[0];
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
+function copiar(t,m){const ok=()=>toast(m||"Copiado!");if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,velho);else velho();function velho(){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){prompt("Copie:",t)}a.remove()}}
+function tempo(ms){const m=Math.floor(ms/60000);if(m<1)return"agora";if(m<60)return m+" min";const h=Math.floor(m/60);if(h<24)return h+" h"+(m%60?" "+m%60+" min":"");const d=Math.floor(h/24);return d+(d>1?" dias":" dia")}
+const cor=ms=>ms<2*3600e3?"verde":ms<24*3600e3?"amarelo":"vermelho";
+const data=t=>new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+
+/* login (na versão final: login real com e-mail e senha de cada corretor) */
+const USERS={frutal:{senha:"frutal2026",nome:"Uarles"}};
+function entrar(u){sessionStorage.setItem("fr_user",u);$("#login").style.display="none";$("#app").style.display="block";$("#ola").textContent="Olá, "+USERS[u].nome+"!";render()}
+$("#fLogin").onsubmit=e=>{e.preventDefault();const u=e.target.u.value.trim().toLowerCase(),p=e.target.p.value;if(USERS[u]&&USERS[u].senha===p)entrar(u);else $("#erro").textContent="Usuário ou senha incorretos."};
+$("#sair").onclick=()=>{sessionStorage.removeItem("fr_user");location.reload()};
+
+let aba="fila",filtroFila="ativos";
+const ABAS=[["fila","Lista de espera"],["avise","Avise-me"],["anuncios","Anúncios recebidos"],["imoveis","Imóveis e links"],["novo","Cadastrar imóvel"]];
+function contagens(){return{fila:DB.get("fr_fila").filter(x=>x.status!=="concluido").length,avise:DB.get("fr_alertas").length,anuncios:DB.get("fr_anuncios").filter(x=>x.status==="novo").length,imoveis:todos().length,novo:""}}
+function render(){
+  const c=contagens();
+  $("#abas").innerHTML=ABAS.map(([k,n])=>`<button class="aba${aba===k?" on":""}" data-a="${k}">${n}${c[k]!==""?` <i>${c[k]}</i>`:""}</button>`).join("");
+  ({fila:telaFila,avise:telaAvise,anuncios:telaAnuncios,imoveis:telaImoveis,novo:telaNovo})[aba]();
+}
+$("#abas").onclick=e=>{const b=e.target.closest(".aba");if(b){aba=b.dataset.a;render()}};
+
+/* ---------- lista de espera ---------- */
+function telaFila(){
+  const f=DB.get("fr_fila").sort((a,b)=>a.criado-b.criado), agora=Date.now();
+  const ag=f.filter(x=>x.status==="aguardando"), at=f.filter(x=>x.status==="atendimento"), co=f.filter(x=>x.status==="concluido");
+  const maior=ag.length?tempo(agora-ag[0].criado):"—";
+  let l=filtroFila==="ativos"?f.filter(x=>x.status!=="concluido"):filtroFila==="todos"?f:f.filter(x=>x.status===filtroFila);
+  let pos=0;
+  $("#tela").innerHTML=`<div class="resumo"><div><b>${ag.length}</b><span>aguardando atendimento</span></div><div><b>${at.length}</b><span>em atendimento</span></div><div><b>${co.length}</b><span>concluídos</span></div><div><b>${maior}</b><span>maior tempo de espera</span></div></div>
+  <div class="barra"><h2>Clientes por ordem de chegada</h2><select id="ff"><option value="ativos">Aguardando e em atendimento</option><option value="aguardando">Só aguardando</option><option value="atendimento">Só em atendimento</option><option value="concluido">Concluídos</option><option value="todos">Todos</option></select></div>
+  <div class="lista">${l.length?l.map(x=>{const ms=agora-x.criado,st=x.status;if(st==="aguardando")pos++;
+    return `<div class="item ${st==="concluido"?"feito":cor(ms)}">
+    <div class="num">${st==="aguardando"?pos+"º":st==="atendimento"?"⋯":"✓"}</div>
+    <div><h3>${esc(x.nome)}</h3><div class="sub">${esc(x.tel)} · ${esc(x.email)}</div><span class="tag t-${st}">${{aguardando:"Aguardando",atendimento:"Em atendimento",concluido:"Concluído"}[st]}</span></div>
+    <div class="det"><b>Cód. ${esc(x.cod)} · ${esc(x.imovel)}</b><div>${esc(x.objetivo)} · ${esc(x.pagamento)}</div><div>Prefere ${esc(x.canal)} · ${esc(x.horario)}</div>${x.msg?`<div>“${esc(x.msg)}”</div>`:""}</div>
+    <div class="det"><div class="espera">${st==="aguardando"?(ms<60000?"Chegou agora":"Esperando há "+tempo(ms)):st==="atendimento"?"Em atendimento":"Atendido"}</div><div>Chegou ${data(x.criado)}</div></div>
+    <div class="acoes">${st!=="concluido"?`<a class="btn b-zap" data-at="${x.id}" target="_blank" rel="noopener" href="${zapCli(x.tel,`Olá, ${primeiro(x.nome)}! Aqui é da Imobiliária Frutal. Recebemos seu cadastro sobre o imóvel cód. ${x.cod} – ${x.imovel}. Podemos conversar?`)}">Atender</a>`:""}
+      ${x.canal==="E-mail"?`<a class="btn b-linha" data-at="${x.id}" href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Imóvel cód. "+x.cod+" – Imobiliária Frutal")}">E-mail</a>`:""}
+      ${st!=="concluido"?`<button class="btn b-linha" data-ok="${x.id}">Concluído</button>`:`<button class="btn b-linha" data-volta="${x.id}">Reabrir</button>`}
+      <button class="btn b-perigo" data-del="${x.id}" title="Excluir">✕</button></div></div>`}).join(""):`<div class="vazio">Nenhum cliente aqui. Faça um teste: abra o site, escolha um imóvel e toque em “Quero falar sobre este imóvel”.</div>`}</div>`;
+  $("#ff").value=filtroFila;$("#ff").onchange=e=>{filtroFila=e.target.value;telaFila()};
+}
+function mudaFila(id,fn){const f=DB.get("fr_fila");const x=f.find(y=>y.id===id);if(!x)return;fn(x,f);DB.set("fr_fila",f.filter(Boolean));render()}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-at],[data-ok],[data-volta],[data-del]");if(!t||aba!=="fila")return;
+  if(t.dataset.at)setTimeout(()=>mudaFila(t.dataset.at,x=>{if(x.status==="aguardando"){x.status="atendimento";x.atendido=Date.now()}}),50);
+  if(t.dataset.ok)mudaFila(t.dataset.ok,x=>x.status="concluido");
+  if(t.dataset.volta)mudaFila(t.dataset.volta,x=>x.status="aguardando");
+  if(t.dataset.del&&confirm("Excluir este cliente da lista?")){DB.set("fr_fila",DB.get("fr_fila").filter(x=>x.id!==t.dataset.del));render()}
+});
+
+/* ---------- avise-me ---------- */
+const combina=(a,i)=>{const t=(a.tipo||"Qualquer");if(t!=="Qualquer"&&!(t.startsWith("Terreno")?/terreno|lote/i.test(i.tipo):i.tipo===t))return false;
+  if(a.valor&&i.preco&&i.preco>+a.valor)return false;
+  if(a.bairro&&!i.local.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(a.bairro.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(",")[0].trim()))return false;
+  if(a.quartos){const q=(i.dados.join(" ").match(/(\d+)\s*(quartos|suítes|suites)/i)||[])[1];if(q&&+q<+a.quartos)return false}
+  return true};
+const msgAviso=(a,i)=>`Olá, ${primeiro(a.nome)}! Aqui é da Imobiliária Frutal. Chegou um imóvel com o perfil que você procura: ${i.titulo} – ${i.local} – ${precoTxt(i)}. Veja as fotos: ${urlDe(i)}`;
+function telaAvise(){
+  const l=DB.get("fr_alertas").sort((a,b)=>b.criado-a.criado), im=todos();
+  $("#tela").innerHTML=`<div class="barra"><h2>Clientes esperando um imóvel (${l.length})</h2></div><div class="lista">${l.length?l.map(a=>{const m=im.filter(i=>combina(a,i));
+   return `<div class="item"><div class="num">🔔</div><div><h3>${esc(a.nome)}</h3><div class="sub">${esc(a.tel)} · ${esc(a.email)}</div><div class="sub">Cadastrado ${data(a.criado)}</div></div>
+   <div class="det"><b>Procura:</b><div>${esc(a.tipo)}${a.valor?` · até ${+a.valor>=99e6?"acima de R$ 1 mi":brl(+a.valor)}`:""}${a.quartos?` · ${a.quartos}+ quartos`:""}</div><div>${a.bairro?esc(a.bairro):"Qualquer bairro"}</div></div>
+   <div class="det"><b>${m.length} imóve${m.length===1?"l combina":"is combinam"}</b>${m.slice(0,3).map(i=>`<div>Cód. ${i.cod} · ${esc(i.titulo)}</div>`).join("")}</div>
+   <div class="acoes">${m.length?`<a class="btn b-zap" target="_blank" rel="noopener" href="${zapCli(a.tel,msgAviso(a,m[m.length-1]))}">Avisar (cód. ${m[m.length-1].cod})</a>`:""}<button class="btn b-perigo" data-delav="${a.id}">✕</button></div></div>`}).join(""):`<div class="vazio">Ninguém cadastrado ainda. No site, a seção “Avise-me quando chegar” alimenta esta lista. Quando você cadastrar um imóvel novo, o painel mostra quem combina com ele.</div>`}</div>`;
+  document.querySelectorAll("[data-delav]").forEach(b=>b.onclick=()=>{if(confirm("Remover da lista?")){DB.set("fr_alertas",DB.get("fr_alertas").filter(x=>x.id!==b.dataset.delav));render()}});
+}
+
+/* ---------- anúncios ---------- */
+function telaAnuncios(){
+  const l=DB.get("fr_anuncios").sort((a,b)=>b.criado-a.criado);
+  $("#tela").innerHTML=`<div class="barra"><h2>Proprietários que querem anunciar (${l.length})</h2></div><div class="lista">${l.length?l.map(a=>`<div class="item ${a.status==="novo"?"vermelho":"feito"}"><div class="num">🏠</div>
+   <div><h3>${esc(a.nome)}</h3><div class="sub">${esc(a.tel)} · ${esc(a.email)}</div><span class="tag t-${a.status==="novo"?"novo":"concluido"}">${a.status==="novo"?"Novo":"Contatado"}</span></div>
+   <div class="det"><b>${esc(a.fin)} · ${esc(a.tipo)}</b><div>${esc(a.bairro)}</div>${a.valor?`<div>Valor pretendido: ${esc(a.valor)}</div>`:""}</div>
+   <div class="det">${a.desc?esc(a.desc):"<i>Sem descrição</i>"}<div class="sub">Recebido ${data(a.criado)}</div></div>
+   <div class="acoes"><a class="btn b-zap" data-an="${a.id}" target="_blank" rel="noopener" href="${zapCli(a.tel,`Olá, ${primeiro(a.nome)}! Aqui é da Imobiliária Frutal. Recebemos o cadastro do seu imóvel (${a.tipo} – ${a.bairro}). Podemos combinar a avaliação?`)}">Chamar</a><button class="btn b-perigo" data-delan="${a.id}">✕</button></div></div>`).join(""):`<div class="vazio">Nenhum anúncio recebido ainda. Eles chegam pelo formulário “Anuncie seu imóvel” do site.</div>`}</div>`;
+  document.querySelectorAll("[data-an]").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>{const l=DB.get("fr_anuncios");const x=l.find(y=>y.id===b.dataset.an);if(x){x.status="contatado";DB.set("fr_anuncios",l);render()}},50)));
+  document.querySelectorAll("[data-delan]").forEach(b=>b.onclick=()=>{if(confirm("Excluir este anúncio?")){DB.set("fr_anuncios",DB.get("fr_anuncios").filter(x=>x.id!==b.dataset.delan));render()}});
+}
+
+/* ---------- imóveis e links ---------- */
+const capa=i=>{const f=i.fotos&&i.fotos[0];return Array.isArray(f)?f[0]:f||IMG+"logo.webp"};
+function legenda(i){return `🏡 ${i.titulo}\n📍 ${i.local}\n💰 ${precoTxt(i)}\n\n${i.dados.map(d=>"✔️ "+d).join("\n")}\n\n📲 Fotos e detalhes: ${urlDe(i)}\nOu chame no WhatsApp (34) 99974-1188 e informe o código ${i.cod}.\n\nImobiliária Frutal · CRECI-MG 38698`}
+function telaImoveis(){
+  const l=todos(), novos=DB.get("fr_novos").map(n=>n.cod);
+  $("#tela").innerHTML=`<div class="barra"><h2>Imóveis no site (${l.length})</h2><button class="btn b-vinho" id="irNovo">+ Cadastrar imóvel</button></div><div class="lista">${l.map(i=>`<div class="imv"><img src="${capa(i)}" alt="" onerror="this.src='${IMG}logo.webp'">
+    <div><b>Cód. ${i.cod} · ${esc(i.titulo)}</b><div class="sub" style="font-size:.84rem;color:var(--suave)">${esc(i.local)} · ${precoTxt(i)}</div><div class="link">${urlDe(i)}</div></div>
+    <div class="acoes"><button class="btn b-vinho" data-cl="${i.cod}">Copiar link</button><button class="btn b-linha" data-cz="${i.cod}">Link do WhatsApp</button><button class="btn b-linha" data-cg="${i.cod}">Legenda do post</button><a class="btn b-linha" href="${urlDe(i)}" target="_blank">Abrir</a>${novos.includes(i.cod)?`<button class="btn b-perigo" data-vend="${i.cod}">Vendido</button>`:""}</div></div>`).join("")}</div>`;
+  $("#irNovo").onclick=()=>{aba="novo";render()};
+  const ach=c=>todos().find(x=>x.cod===c);
+  document.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>copiar(urlDe(ach(b.dataset.cl)),"Link do imóvel copiado!"));
+  document.querySelectorAll("[data-cz]").forEach(b=>b.onclick=()=>copiar(zapImovel(ach(b.dataset.cz)),"Link do WhatsApp copiado!"));
+  document.querySelectorAll("[data-cg]").forEach(b=>b.onclick=()=>copiar(legenda(ach(b.dataset.cg)),"Legenda copiada!"));
+  document.querySelectorAll("[data-vend]").forEach(b=>b.onclick=()=>{if(confirm("Marcar como vendido e tirar do site?")){DB.set("fr_novos",DB.get("fr_novos").filter(x=>x.cod!==b.dataset.vend));render()}});
+}
+
+/* ---------- cadastro único ---------- */
+let fotosNovas=[];
+function reduz(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.72))};im.src=fr.result};fr.readAsDataURL(file)})}
+function telaNovo(){
+  const prox=String(Math.max(0,...todos().map(i=>parseInt(i.cod)||0))+1).padStart(2,"0");
+  fotosNovas=[];
+  $("#tela").innerHTML=`<div class="barra"><h2>Cadastrar imóvel (cód. ${prox})</h2></div>
+  <div class="result" id="res"></div>
+  <form class="cad" id="fNovo">
+    <label class="campo full">Título<input name="titulo" required placeholder="Ex.: Casa com 3 quartos e piscina"></label>
+    <label class="campo">Tipo<select name="tipo"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Chácara</option><option>Sala comercial</option><option>Loteamento</option></select></label>
+    <label class="campo">Valor (R$)<input name="preco" inputmode="numeric" placeholder="Ex.: 450000 (vazio = Consulte)"></label>
+    <label class="campo full">Bairro e cidade<input name="local" required placeholder="Ex.: Eldorado – Frutal"></label>
+    <label class="campo full">Características (separe por vírgula)<input name="dados" required placeholder="Ex.: 3 quartos, 1 suíte, Piscina, Garagem 2 carros"></label>
+    <label class="campo full">Fotos (a primeira é a capa)<input type="file" accept="image/*" multiple id="fFotos"></label>
+    <div class="prev-fotos full" id="prev"></div>
+    <label class="campo full" style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" name="destaque" style="width:auto">Mostrar como destaque</label>
+    <button class="btn b-vinho full" type="submit">Cadastrar e publicar no site</button>
+  </form>`;
+  $("#fFotos").onchange=async e=>{fotosNovas=[];for(const f of [...e.target.files].slice(0,6))fotosNovas.push(await reduz(f));$("#prev").innerHTML=fotosNovas.map(f=>`<img src="${f}">`).join("")};
+  $("#fNovo").onsubmit=e=>{e.preventDefault();const f=e.target;
+    const preco=parseInt(f.preco.value.replace(/\D/g,""))||null;
+    const i={cod:prox,titulo:f.titulo.value.trim(),tipo:f.tipo.value,local:f.local.value.trim(),preco,destaque:f.destaque.checked,dados:f.dados.value.split(",").map(s=>s.trim()).filter(Boolean),fotos:fotosNovas.length?fotosNovas:[]};
+    const l=DB.get("fr_novos");l.push(i);if(!DB.set("fr_novos",l))return;
+    const quem=DB.get("fr_alertas").filter(a=>combina(a,i));
+    const r=$("#res");r.classList.add("on");f.style.display="none";
+    r.innerHTML=`<h3>✅ Imóvel cód. ${i.cod} publicado no site!</h3>
+      <div class="rotulo">Link do imóvel (cole no Facebook, WhatsApp, Stories e na bio)</div><div class="copia"><input readonly value="${urlDe(i)}"><button class="btn b-vinho" data-c="0">Copiar</button></div>
+      <div class="rotulo">Link do WhatsApp com a mensagem pronta (para o robô saber qual é o imóvel)</div><div class="copia"><input readonly value="${zapImovel(i)}"><button class="btn b-linha" data-c="1">Copiar</button></div>
+      <div class="rotulo">Legenda pronta para Instagram e Facebook</div><div class="copia"><textarea readonly>${esc(legenda(i))}</textarea><button class="btn b-linha" data-c="2">Copiar</button></div>
+      <div class="rotulo">Avise-me: ${quem.length?quem.length+" cliente(s) procuram um imóvel assim":"ninguém na lista combina com este imóvel"}</div>
+      <div class="acoes" style="justify-content:flex-start;margin:6px 0 12px">${quem.map(a=>`<a class="btn b-zap" target="_blank" rel="noopener" href="${zapCli(a.tel,msgAviso(a,i))}">Avisar ${esc(primeiro(a.nome))}</a>`).join("")}</div>
+      <div class="acoes" style="justify-content:flex-start"><a class="btn b-linha" href="${urlDe(i)}" target="_blank">Ver no site</a><button class="btn b-linha" id="outro">Cadastrar outro</button></div>`;
+    const vals=[urlDe(i),zapImovel(i),legenda(i)];
+    r.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>copiar(vals[b.dataset.c]));
+    $("#outro").onclick=()=>render();
+    $("#abas .aba:nth-child(4) i").textContent=todos().length;
+  };
+}
+
+if(sessionStorage.getItem("fr_user")&&USERS[sessionStorage.getItem("fr_user")])entrar(sessionStorage.getItem("fr_user"));
+setInterval(()=>{if($("#app").style.display==="block"&&(aba==="fila")&&!document.querySelector("input:focus,select:focus"))render()},60000);
+window.addEventListener("storage",()=>{if($("#app").style.display==="block"&&aba!=="novo")render()});
+</script>
+</body>
+</html>
