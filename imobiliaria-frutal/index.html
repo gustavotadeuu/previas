@@ -460,6 +460,25 @@ h3{letter-spacing:-.005em}
 }
 @media (prefers-reduced-transparency:reduce){.topo,.barra-cel{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media (prefers-contrast:more){.topo,.barra-cel{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--tinta)}}
+/* ===== extras: vendido, aluguel, agendar, simulador, documentos ===== */
+.card.vendido .foto img{filter:grayscale(.85) brightness(.9)}
+.etq .vend{background:#1f1a1b;color:#fff;font-weight:800;letter-spacing:.04em}
+.aviso-vendido{background:#fdecec;color:#8c1d2c;border-radius:10px;padding:10px 12px;font-weight:600;font-size:.9rem;margin:10px 0}
+.sim{border:1px solid var(--linha);border-radius:10px;margin-top:12px;background:#fff}
+.sim summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--tinta);list-style:none;display:flex;justify-content:space-between}
+.sim summary::after{content:"+";color:var(--vinho);font-size:1.2rem;line-height:1}
+.sim[open] summary::after{content:"−"}
+.sim .corpo-sim{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim .res{grid-column:1/-1;background:var(--creme);border-radius:10px;padding:12px;text-align:center}
+.sim .res b{display:block;font-family:Montserrat,Inter,sans-serif;font-size:1.5rem;color:var(--vinho)}
+.sim .res small{color:var(--suave);font-size:.78rem}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.docs>div{border:1px solid var(--linha);border-radius:12px;padding:18px;background:#fff}
+.docs h3{font-size:1.05rem;margin-bottom:10px}
+.docs ul{padding-left:18px;display:grid;gap:6px;font-size:.93rem}
+.nota-docs{font-size:.85rem;color:var(--suave);margin-top:14px}
+#visitaModal .painel{max-width:560px;width:calc(100% - 24px);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(18px,3vw,28px);display:block}
+@media(max-width:760px){.docs{grid-template-columns:1fr}.sim .corpo-sim{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -499,6 +518,7 @@ h3{letter-spacing:-.005em}
       <a href="#imoveis">Imóveis</a>
       <a href="#loteamentos">Loteamentos</a>
       <a href="#anunciar">Anunciar</a>
+      <a href="#documentos">Documentos</a>
       <a href="#perguntas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -666,6 +686,18 @@ h3{letter-spacing:-.005em}
   </div>
 </section>
 
+<section class="sec sec-creme" id="documentos">
+  <div class="wrap">
+    <div class="titulo"><small>Documentos</small><h2>O que separar para comprar seu imóvel</h2><p>Com os documentos em mãos, a compra anda mais rápido. Veja o que costuma ser pedido em cada forma de pagamento.</p></div>
+    <div class="docs">
+      <div><h3>Com financiamento</h3><ul><li>RG e CPF (ou CNH) de quem vai comprar e do cônjuge</li><li>Certidão de nascimento ou de casamento</li><li>Comprovante de residência atualizado</li><li>Comprovantes de renda (holerites, extratos ou declaração do IR)</li><li>Carteira de trabalho, se for assalariado</li></ul></div>
+      <div><h3>À vista</h3><ul><li>RG e CPF (ou CNH) de quem vai comprar e do cônjuge</li><li>Certidão de nascimento ou de casamento</li><li>Comprovante de residência atualizado</li><li>Comprovante da origem do dinheiro, quando pedido</li></ul></div>
+      <div><h3>Usando o FGTS</h3><ul><li>Todos os documentos do financiamento</li><li>Carteira de trabalho</li><li>Extrato atualizado do FGTS</li><li>Declaração de que não tem outro imóvel na mesma cidade</li></ul></div>
+    </div>
+    <p class="nota-docs">Lista geral para você se organizar. Cada banco pode pedir algo a mais: o corretor confirma o que vale para o seu caso.</p>
+  </div>
+</section>
+
 <section class="sec" id="perguntas">
   <div class="wrap">
     <div class="titulo"><small>Perguntas frequentes</small><h2>Dúvidas sobre comprar, vender e visitar imóveis</h2></div>
@@ -734,7 +766,7 @@ h3{letter-spacing:-.005em}
       <div class="valor" id="mPreco"></div>
       <div class="lista-dados" id="mDados"></div>
       <div class="acoes">
-        <a class="btn btn-zap" id="mZap" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Agendar visita pelo WhatsApp</a>
+        <a class="btn btn-zap" id="mZap" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
         <div class="dois">
           <button class="btn btn-linha" id="mShare" type="button"><svg class="ico"><use href="#i-share"/></svg>Compartilhar</button>
           <a class="btn btn-linha" href="https://wa.me/5534996824058" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tel"/></svg>Ligar</a>
@@ -763,6 +795,25 @@ h3{letter-spacing:-.005em}
       <button class="btn btn-vinho full" type="submit">Entrar na lista de atendimento</button>
     </form>
     <div class="form-ok" id="okFila"><div class="selo"><svg><use href="#i-check"/></svg></div><h3 id="okFilaTit">Você está na lista!</h3><div class="pos" id="okFilaPos"></div><p>Um corretor da Imobiliária Frutal vai falar com você pelo canal que você escolheu. Guarde o código do imóvel para agilizar o atendimento.</p><button class="btn btn-linha" type="button" data-ffechar style="margin-top:14px">Voltar aos imóveis</button></div>
+  </div>
+</div>
+<div class="modal" id="visitaModal" aria-hidden="true">
+  <div class="fundo" data-vfechar></div>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="vTitulo">
+    <button class="fechar" data-vfechar aria-label="Fechar">×</button>
+    <h3 id="vTitulo">Agendar uma visita</h3>
+    <div class="fila-topo" id="vImovel" style="display:flex;gap:12px;align-items:center;background:var(--creme);border-radius:10px;padding:10px;margin:6px 0 18px"></div>
+    <form id="formVisita" class="form-grid" novalidate>
+      <label class="campo full">Nome completo<input name="nome" required autocomplete="name"></label>
+      <label class="campo">WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="(34) 99999-9999"></label>
+      <label class="campo">E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="campo">Dia<select name="dia" id="vDia" required></select></label>
+      <label class="campo">Horário<select name="hora" required><option>09:00</option><option>10:00</option><option>11:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
+      <label class="campo full">Observação <span class="opc">(opcional)</span><textarea name="msg" placeholder="Ex.: vou com minha família"></textarea></label>
+      <label class="lgpd"><input type="checkbox" name="ok" required>Autorizo a Imobiliária Frutal a guardar meus dados e entrar em contato sobre esta visita, conforme a LGPD.</label>
+      <button class="btn btn-vinho full" type="submit">Pedir a visita</button>
+    </form>
+    <div class="form-ok" id="okVisita"><div class="selo"><svg><use href="#i-check"/></svg></div><h3>Pedido de visita enviado!</h3><p id="okVisitaTxt"></p><button class="btn btn-linha" type="button" data-vfechar style="margin-top:14px">Voltar aos imóveis</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -812,7 +863,7 @@ const $ = s => document.querySelector(s);
 const TITULO = document.title;
 const esc = t => String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-const precoTxt = i => i.preco==null ? "Consulte" : (i.aPartir?"A partir de ":"") + brl(i.preco);
+var precoTxt = i => i.preco==null ? "Consulte" : (i.aPartir?"A partir de ":"") + brl(i.preco);
 const zapLink = m => "https://wa.me/"+ZAP+"?text="+encodeURIComponent(m);
 const msgImovel = i => `Olá, Imobiliária Frutal! Vi no site o imóvel cód. ${i.cod} – ${i.titulo} (${i.local}) e gostaria de agendar uma visita.`;
 const slugify = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -867,7 +918,7 @@ $("#lotes").innerHTML=IMOVEIS.filter(i=>i.tipo==="Loteamento").map(i=>`<div clas
 /* lista */
 const estado={tipo:"",filtro:"",q:"",ordem:"dest"};
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-function abas(){ $("#abas").innerHTML=[["","Todos"],...tipos.map(t=>[t,plural(t)])].map(([v,l])=>`<button class="aba${estado.tipo===v&&!estado.filtro?" on":""}" data-v="${v}">${l}</button>`).join("") }
+var abas=function(){ $("#abas").innerHTML=[["","Todos"],...tipos.map(t=>[t,plural(t)])].map(([v,l])=>`<button class="aba${estado.tipo===v&&!estado.filtro?" on":""}" data-v="${v}">${l}</button>`).join("") }
 function card(i){
   return `<article class="card" data-cod="${i.cod}" tabindex="0" aria-label="Ver detalhes: ${esc(i.titulo)}">
   <div class="foto">${semFoto}${fotoTag(i.fotos[0],i.titulo)}
@@ -882,7 +933,7 @@ function card(i){
     <button class="mini-link" type="button" data-copiar="${i.cod}" onclick="event.stopPropagation()"><svg><use href="#i-share"/></svg>Copiar link</button>
     <span class="det-link">Ver fotos e detalhes →</span></div></article>`;
 }
-function lista(){
+var lista=function(){
   let r=IMOVEIS.filter(i=>{
     if(estado.tipo&&i.tipo!==estado.tipo)return false;
     if(estado.filtro&&!FILTROS[estado.filtro](i))return false;
@@ -941,7 +992,7 @@ $("#busca").onsubmit=e=>{e.preventDefault();estado.q=$("#q").value.trim();estado
 
 lista();
 /* abre o imóvel pelo link personalizado (#casa-no-gran-ville-gran-ville) ou pelo antigo (#imovel-02) */
-const SECOES=["avise","anunciar","imoveis","loteamentos","sobre","avaliacoes","perguntas","contato"];
+const SECOES=["documentos","avise","anunciar","imoveis","loteamentos","sobre","avaliacoes","perguntas","contato"];
 function pelaUrl(){
   const h=decodeURIComponent(location.hash.slice(1)); if(!h||SECOES.includes(h))return;
   const i=IMOVEIS.find(x=>slugDe(x)===h||("imovel-"+x.cod)===h);
@@ -1063,6 +1114,79 @@ document.querySelectorAll("[data-ffechar]").forEach(b=>b.onclick=()=>fecharFila(
     pn.addEventListener("pointerup",solta);pn.addEventListener("pointercancel",solta);
   });
 }
+
+/* ===== EXTRAS: vendido, aluguel, agendar visita, simulador ===== */
+const STATUS=()=>{try{return JSON.parse(localStorage.getItem("fr_status")||"{}")}catch(e){return{}}};
+const vendido=i=>STATUS()[i.cod]==="vendido";
+const finDe=i=>i.fin||"Venda";
+/* preço de aluguel por mês */
+const precoBase=precoTxt;
+precoTxt=i=>finDe(i)==="Aluguel"&&i.preco!=null?brl(i.preco)+"/mês":precoBase(i);
+/* filtro de operação (Venda / Aluguel) */
+{const sel=document.querySelector("#busca select:not(#tipoBusca)");if(sel){sel.id="opBusca";sel.innerHTML='<option value="">Comprar ou alugar</option><option>Venda</option><option>Aluguel</option>'}}
+estado.op="";
+const listaBase=lista;
+lista=function(){
+  const orig=IMOVEIS.slice();
+  const f=IMOVEIS.filter(i=>!estado.op||finDe(i)===estado.op);
+  IMOVEIS.length=0;f.forEach(x=>IMOVEIS.push(x));
+  try{listaBase()}finally{IMOVEIS.length=0;orig.forEach(x=>IMOVEIS.push(x))}
+  document.querySelectorAll("#grade .card").forEach(c=>{const i=IMOVEIS.find(x=>x.cod===c.dataset.cod);if(!i)return;
+    const sm=c.querySelector(".preco-foto small");if(sm&&i.tipo!=="Loteamento")sm.textContent=finDe(i)==="Aluguel"?"Aluguel":"Venda";
+    if(vendido(i)){c.classList.add("vendido");c.querySelector(".etq")?.insertAdjacentHTML("afterbegin",'<span class="vend">VENDIDO</span>')}});
+};
+const subBase=$("#busca").onsubmit;
+$("#busca").onsubmit=e=>{estado.op=$("#opBusca")?.value||"";subBase(e)};
+if(IMOVEIS.some(i=>finDe(i)==="Aluguel")){
+  const abasBase=abas;abas=function(){abasBase();$("#abas").insertAdjacentHTML("beforeend",`<button class="aba${estado.op==="Aluguel"?" on":""}" data-op="Aluguel">Para alugar</button>`)};
+  $("#abas").addEventListener("click",e=>{const b=e.target.closest(".aba");if(!b)return;estado.op=b.dataset.op||"";if(b.dataset.op){estado.tipo="";estado.filtro=""}lista()},true);
+}
+/* página do imóvel: vendido, agendar e simulador */
+const mAcoes=document.querySelector("#modal .acoes");
+mAcoes.insertAdjacentHTML("afterbegin",'<div class="aviso-vendido" id="mVendido" hidden>Este imóvel já foi vendido. Fale com o corretor sobre opções parecidas.</div>');
+$("#mFila").insertAdjacentHTML("afterend",'<button class="btn btn-linha" id="mVisita" type="button" style="width:100%"><svg class="ico"><use href="#i-casa2"/></svg>Agendar uma visita</button>');
+mAcoes.insertAdjacentHTML("afterend",'<details class="sim" id="mSim"><summary>Simular financiamento</summary><div class="corpo-sim"><label class="campo">Valor do imóvel<input id="sValor" inputmode="numeric"></label><label class="campo">Entrada<input id="sEntrada" inputmode="numeric"></label><label class="campo">Prazo<select id="sPrazo"><option value="420">35 anos</option><option value="360" selected>30 anos</option><option value="300">25 anos</option><option value="240">20 anos</option><option value="180">15 anos</option><option value="120">10 anos</option></select></label><label class="campo">Juros ao ano (%)<input id="sJuros" inputmode="decimal" value="11"></label><div class="res"><small>Primeira parcela estimada (tabela SAC)</small><b id="sParc">—</b><small id="sInfo"></small><small style="display:block;margin-top:6px">Estimativa sem seguros e taxas. A taxa de juros é um exemplo: o valor real depende do banco e da análise de crédito.</small></div></div></details>');
+const num=v=>parseFloat(String(v).replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",","."))||0;
+const fmt=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:0});
+function simular(){
+  const V=num($("#sValor").value),E=num($("#sEntrada").value),n=+$("#sPrazo").value,j=num($("#sJuros").value)/100;
+  const F=Math.max(0,V-E);if(!F||!n){$("#sParc").textContent="—";$("#sInfo").textContent="";return}
+  const im=Math.pow(1+j,1/12)-1,amort=F/n,p1=amort+F*im;
+  $("#sParc").textContent=brl(Math.round(p1));$("#sInfo").textContent=`Financiando ${brl(F)} · última parcela ≈ ${brl(Math.round(amort+amort*im))}`;
+}
+["sValor","sEntrada","sPrazo","sJuros"].forEach(k=>$("#"+k).addEventListener("input",simular));
+["sValor","sEntrada"].forEach(k=>$("#"+k).addEventListener("blur",e=>{const v=num(e.target.value);if(v)e.target.value=fmt(v)}));
+const abrirExtra=abrir;
+abrir=function(cod,marcar){abrirExtra(cod,marcar);const i=IMOVEIS.find(x=>x.cod===cod);if(!i)return;
+  const vend=vendido(i);$("#mVendido").hidden=!vend;$("#mFila").style.display=vend?"none":"";$("#mVisita").style.display=vend?"none":"";
+  $("#mVisita").onclick=()=>abrirVisita(i);
+  const sim=$("#mSim");const pode=!vend&&finDe(i)!=="Aluguel"&&i.preco;sim.style.display=pode?"":"none";sim.open=false;
+  if(pode){$("#sValor").value=fmt(i.preco);$("#sEntrada").value=fmt(Math.round(i.preco*.2));simular()}
+  if(finDe(i)==="Aluguel")$("#mCod").textContent=`${i.tipo} para alugar · Cód. ${i.cod}`;
+};
+/* agendar visita */
+function abrirVisita(i){
+  const f=$("#formVisita");f.reset();f.style.display="";$("#okVisita").classList.remove("on");f.dataset.cod=i.cod;
+  const foto=Array.isArray(i.fotos[0])?i.fotos[0][0]:i.fotos[0];
+  $("#vImovel").innerHTML=`${foto?`<img src="${foto}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:6px">`:""}<div><b style="display:block;color:var(--tinta)">${esc(i.titulo)}</b><small style="color:var(--suave)">Cód. ${i.cod} · ${esc(i.local)}</small></div>`;
+  const dias=[];const d=new Date();for(let k=1;dias.length<12;k++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);if(x.getDay()===0)continue;dias.push(x)}
+  $("#vDia").innerHTML=dias.map(x=>{const v=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;return`<option value="${v}">${x.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})}</option>`}).join("");
+  $("#visitaModal").classList.add("on");$("#visitaModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  setTimeout(()=>f.nome.focus(),50);
+}
+var fecharVisita=function(){$("#visitaModal").classList.remove("on");$("#visitaModal").setAttribute("aria-hidden","true");if(!$("#modal").classList.contains("on"))document.body.style.overflow=""};
+fecharVisita=__saida("#visitaModal",fecharVisita);
+document.querySelectorAll("[data-vfechar]").forEach(b=>b.onclick=()=>fecharVisita());
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#visitaModal").classList.contains("on")){e.stopImmediatePropagation();fecharVisita()}},true);
+$("#formVisita").onsubmit=e=>{
+  e.preventDefault();const f=e.target,d=validar(f);if(!d)return;
+  const i=IMOVEIS.find(x=>x.cod===f.dataset.cod);Object.assign(d,{cod:i.cod,imovel:i.titulo,local:i.local,status:"pendente"});
+  const l=DB.get("fr_visitas");l.push(d);DB.set("fr_visitas",l);
+  f.style.display="none";$("#okVisita").classList.add("on");
+  const dt=new Date(d.dia+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"});
+  $("#okVisitaTxt").textContent=`Você pediu a visita para ${dt}, às ${d.hora}. O corretor confirma o horário pelo WhatsApp.`;
+};
+lista();
 if($("#modal").classList.contains("on"))pelaUrl();
 
 }
