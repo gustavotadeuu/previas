@@ -424,6 +424,42 @@ footer a:hover{color:#fff}
 #filaModal .fila-topo b{display:block;color:var(--tinta);font-size:.95rem}
 #filaModal .fila-topo small{color:var(--suave)}
 @media(max-width:760px){.form-grid,.dois-col{grid-template-columns:1fr}}
+/* ===== Refinos de interação e acabamento (estilo Apple) ===== */
+html{-webkit-tap-highlight-color:transparent}
+/* tipografia: tracking negativo em títulos grandes, leading justo */
+h1,.hero h1{letter-spacing:-.022em;line-height:1.08}
+h2,.titulo h2{letter-spacing:-.015em;line-height:1.12}
+h3{letter-spacing:-.005em}
+/* topo como material translúcido, borda só quando há conteúdo por baixo */
+.topo{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom-color:transparent;transition:border-color .2s,box-shadow .2s}
+.topo.rolou{border-bottom-color:rgba(34,26,27,.08);box-shadow:0 6px 18px rgba(34,26,27,.06)}
+/* resposta imediata ao toque em tudo que é clicável */
+.btn,.card,.cat,.aba,.mini-link,.mini-zap,.contato a,.lote-card .btn,.fechar,.barra-cel a{transition-property:transform,background,box-shadow,border-color,color;transition-duration:.1s;transition-timing-function:ease-out}
+.btn:active,.aba:active,.mini-link:active,.mini-zap:active,.fechar:active,.barra-cel a:active{transform:scale(.96)}
+.card:active,.cat:active,.contato a:active{transform:scale(.985)}
+/* janelas: o conteúdo chega como um material, o fundo escurece para dar foco */
+.modal.on .fundo{animation:fr-escurece .22s ease-out both}
+.modal.on .painel{animation:fr-surge .32s cubic-bezier(.2,.9,.25,1) both}
+@media (max-width:760px){.modal .painel{touch-action:pan-y}}
+.modal.saindo .fundo{animation:fr-escurece .18s ease-in reverse both}
+.modal.saindo .painel{animation:fr-surge .18s ease-in reverse both}
+@keyframes fr-escurece{from{opacity:0}}
+@keyframes fr-surge{from{opacity:0;scale:.96}}
+.toast{transition:opacity .2s,translate .25s cubic-bezier(.2,.9,.25,1);translate:0 8px}
+.toast.on{translate:0 0}
+@media (max-width:760px){
+  /* no celular a janela é uma folha que sobe de baixo e desce pelo mesmo caminho */
+  .modal.on .painel{animation:fr-sobe .34s cubic-bezier(.2,.9,.25,1) both}
+  .modal.saindo .painel{animation:fr-sobe .2s ease-in reverse both}
+  @keyframes fr-sobe{from{translate:0 100%}}
+  .barra-cel{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .modal.on .painel,.modal.saindo .painel{animation:fr-escurece .2s ease both}
+  .card:active,.cat:active,.btn:active{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){.topo,.barra-cel{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){.topo,.barra-cel{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--tinta)}}
 </style>
 </head>
 <body>
@@ -804,7 +840,7 @@ $("#pontosHero").innerHTML=HERO.map((_,k)=>`<button class="${k?"":"on"}" aria-la
 const pts=$("#pontosHero").children; let hk=0;
 const ir=k=>{slides[hk].classList.remove("on");pts[hk].classList.remove("on");hk=k;slides[hk].classList.add("on");pts[hk].classList.add("on")};
 [...pts].forEach((b,k)=>b.onclick=()=>ir(k));
-setInterval(()=>ir((hk+1)%slides.length),6000);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>ir((hk+1)%slides.length),6000);
 
 /* tipos e categorias */
 const tipos=[...new Set(IMOVEIS.map(i=>i.tipo))];
@@ -881,7 +917,7 @@ var abrir=function(cod,marcar=true){
   if(marcar) history.replaceState(null,"","#"+slugDe(i));
   document.title=`${i.titulo} em ${i.local.split(/[–(]/)[0].trim()} – ${precoTxt(i)} | Imobiliária Frutal`;
 };
-function fechar(){ $("#modal").classList.remove("on"); $("#modal").setAttribute("aria-hidden","true"); document.body.style.overflow=""; if(location.hash.length>1) history.replaceState(null,"",location.pathname); document.title=TITULO }
+var fechar=function(){ $("#modal").classList.remove("on"); $("#modal").setAttribute("aria-hidden","true"); document.body.style.overflow=""; if(location.hash.length>1) history.replaceState(null,"",location.pathname); document.title=TITULO }
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),3200)}
 async function compartilhar(i){
   const url=urlDe(i);
@@ -954,7 +990,7 @@ function abrirFila(i){
   $("#filaModal").classList.add("on");$("#filaModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
   setTimeout(()=>f.nome.focus(),50);
 }
-function fecharFila(){$("#filaModal").classList.remove("on");$("#filaModal").setAttribute("aria-hidden","true");if(!$("#modal").classList.contains("on"))document.body.style.overflow=""}
+var fecharFila=function(){$("#filaModal").classList.remove("on");$("#filaModal").setAttribute("aria-hidden","true");if(!$("#modal").classList.contains("on"))document.body.style.overflow=""}
 document.querySelectorAll("[data-ffechar]").forEach(b=>b.onclick=fecharFila);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#filaModal").classList.contains("on")){e.stopImmediatePropagation();fecharFila()}},true);
 $("#formFila").onsubmit=e=>{
@@ -973,6 +1009,60 @@ $("#formAvise").onsubmit=e=>{e.preventDefault();const d=validar(e.target);if(!d)
 $("#formAnuncio").onsubmit=e=>{e.preventDefault();const d=validar(e.target);if(!d)return;d.status="novo";const l=DB.get("fr_anuncios");l.push(d);DB.set("fr_anuncios",l);e.target.style.display="none";$("#okAnuncio").classList.add("on");
   $("#okAnuncioZap").href=zapLink(`Olá, Imobiliária Frutal! Sou ${d.nome} e acabei de cadastrar no site meu imóvel (${d.tipo} – ${d.bairro}) para ${d.fin.toLowerCase()}. Seguem as fotos:`)};
 ["#linkAnunciar"].forEach(s=>{const a=$(s);a.href="#anunciar";a.removeAttribute("target")});
+
+/* refinos de interação: topo ganha borda só ao rolar; janelas saem pelo mesmo caminho em que entraram; capa não gira sozinha com movimento reduzido */
+{const t=document.querySelector(".topo");const f=()=>t.classList.toggle("rolou",scrollY>4);addEventListener("scroll",f,{passive:true});f();}
+const __saida=(sel,fn)=>{const m=document.querySelector(sel);return function(){if(!m.classList.contains("on")||m.classList.contains("sem-saida"))return fn.apply(this,arguments);m.classList.add("saindo");setTimeout(()=>{m.classList.remove("saindo");fn.apply(this,arguments)},matchMedia("(max-width:760px)").matches?190:170)}};
+fechar=__saida("#modal",fechar);fecharFila=__saida("#filaModal",fecharFila);
+document.querySelectorAll("[data-fechar]").forEach(b=>b.onclick=()=>fechar());
+document.querySelectorAll("[data-ffechar]").forEach(b=>b.onclick=()=>fecharFila());
+
+/* celular: arrastar a folha do imóvel para baixo para fechar (acompanha o dedo, solta com impulso) */
+{
+  const mq=matchMedia("(max-width:760px)");
+  const rb=(o,d,c=.55)=>(o*d*c)/(d+c*Math.abs(o));
+  const proj=(v,r=.998)=>(v/1000)*r/(1-r);
+  document.querySelectorAll(".modal .painel").forEach(pn=>{
+    const modal=pn.closest(".modal"); const fundo=modal.querySelector(".fundo");
+    let y0=0,x0=0,dy=0,ativo=false,decidido=false,hist=[],id=null;
+    const fecha=()=>modal.id==="filaModal"?fecharFila:fechar;
+    pn.addEventListener("pointerdown",e=>{
+      if(!mq.matches||e.pointerType==="mouse"||pn.scrollTop>0||e.target.closest("input,select,textarea,.slides"))return;
+      y0=e.clientY;x0=e.clientX;dy=0;ativo=true;decidido=false;hist=[[e.timeStamp,e.clientY]];id=e.pointerId;
+    });
+    pn.addEventListener("pointermove",e=>{
+      if(!ativo||e.pointerId!==id)return;
+      const my=e.clientY-y0,mx=e.clientX-x0;
+      if(!decidido){
+        if(Math.abs(my)<10&&Math.abs(mx)<10)return;
+        if(my<=0||Math.abs(mx)>Math.abs(my)||pn.scrollTop>0){ativo=false;return}
+        decidido=true;try{pn.setPointerCapture(id)}catch(_){}pn.style.transition="none";fundo.style.transition="none";
+      }
+      dy=my>0?my:rb(my,pn.offsetHeight);
+      pn.style.translate=`0 ${dy}px`;
+      fundo.style.opacity=String(Math.max(.2,1-dy/pn.offsetHeight));
+      hist.push([e.timeStamp,e.clientY]);if(hist.length>5)hist.shift();
+    });
+    const solta=e=>{
+      if(!ativo||e.pointerId!==id)return;ativo=false;if(!decidido)return;
+      const [t0,a]=hist[0],[t1,b]=hist[hist.length-1];
+      const v=(t1>t0&&e.timeStamp-t1<80)?(b-a)/(t1-t0)*1000:0;
+      const destino=dy+proj(v);
+      const h=pn.offsetHeight;
+      if(destino>h*.35){
+        const resta=Math.max(.12,Math.min(.3,(h-dy)/Math.max(800,v)));
+        pn.style.transition=`translate ${resta}s cubic-bezier(.2,.9,.25,1)`;fundo.style.transition=`opacity ${resta}s`;
+        pn.style.translate=`0 ${h}px`;fundo.style.opacity="0";
+        setTimeout(()=>{modal.classList.add("sem-saida");fecha().call();pn.style.cssText="";fundo.style.cssText="";requestAnimationFrame(()=>modal.classList.remove("sem-saida"))},resta*1000);
+      }else{
+        pn.style.transition="translate .4s cubic-bezier(.2,.9,.25,1)";fundo.style.transition="opacity .3s";
+        pn.style.translate="0 0";fundo.style.opacity="";
+        setTimeout(()=>{pn.style.transition="";pn.style.translate="";fundo.style.transition=""},400);
+      }
+    };
+    pn.addEventListener("pointerup",solta);pn.addEventListener("pointercancel",solta);
+  });
+}
 if($("#modal").classList.contains("on"))pelaUrl();
 
 }
