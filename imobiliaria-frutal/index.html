@@ -599,13 +599,7 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="vender">
-  <img id="fotoVender" alt="">
-  <div class="wrap">
-    <div><h2>Quer vender seu imóvel?</h2><p>Conte para a gente sobre o seu imóvel. A Imobiliária Frutal avalia e divulga para quem está procurando.</p></div>
-    <a class="btn btn-branco" id="btnAnunciar" href="#">Avaliar e anunciar meu imóvel</a>
-  </div>
-</section>
+
 
 <section class="sec" id="anunciar">
   <div class="wrap dois-col">
@@ -796,9 +790,9 @@ const fotoTag = (f,alt) => f?`<img ${fotoSrc(f)} alt="${esc(alt)}" loading="lazy
 const bgUrl = f => (Array.isArray(f)?f:[f]).map(u=>`url('${u}')`).join(",");
 
 document.querySelectorAll(".js-zap").forEach(a=>{a.href=zapLink("Olá, Imobiliária Frutal! Vim pelo site e gostaria de falar sobre imóveis.");a.target="_blank";a.rel="noopener"});
-["#btnAnunciar","#linkAnunciar"].forEach(s=>{const a=$(s);a.href=zapLink("Olá, Imobiliária Frutal! Vim pelo site e quero anunciar/vender meu imóvel.");a.target="_blank";a.rel="noopener"});
+["#linkAnunciar"].forEach(s=>{const a=$(s);a.href=zapLink("Olá, Imobiliária Frutal! Vim pelo site e quero anunciar/vender meu imóvel.");a.target="_blank";a.rel="noopener"});
 $("#nImoveis").textContent=IMOVEIS.length;
-$("#fotoSobre").src=IPES; $("#fotoVender").src=PORTAL;
+$("#fotoSobre").src=IPES;
 
 /* hero */
 const hero=$("#hero");
@@ -978,7 +972,7 @@ $("#formFila").onsubmit=e=>{
 $("#formAvise").onsubmit=e=>{e.preventDefault();const d=validar(e.target);if(!d)return;const l=DB.get("fr_alertas");l.push(d);DB.set("fr_alertas",l);e.target.style.display="none";$("#okAvise").classList.add("on")};
 $("#formAnuncio").onsubmit=e=>{e.preventDefault();const d=validar(e.target);if(!d)return;d.status="novo";const l=DB.get("fr_anuncios");l.push(d);DB.set("fr_anuncios",l);e.target.style.display="none";$("#okAnuncio").classList.add("on");
   $("#okAnuncioZap").href=zapLink(`Olá, Imobiliária Frutal! Sou ${d.nome} e acabei de cadastrar no site meu imóvel (${d.tipo} – ${d.bairro}) para ${d.fin.toLowerCase()}. Seguem as fotos:`)};
-["#btnAnunciar","#linkAnunciar"].forEach(s=>{const a=$(s);a.href="#anunciar";a.removeAttribute("target")});
+["#linkAnunciar"].forEach(s=>{const a=$(s);a.href="#anunciar";a.removeAttribute("target")});
 if($("#modal").classList.contains("on"))pelaUrl();
 
 }
