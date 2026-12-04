@@ -391,6 +391,39 @@ footer a:hover{color:#fff}
   .det .acoes .btn{min-height:48px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* ===== novos recursos: fila, avise-me, anuncie, copiar link ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:.86rem;font-weight:600;color:var(--tinta)}
+.campo input,.campo select,.campo textarea{border:1px solid var(--linha);border-radius:8px;padding:11px 12px;font-weight:400;font-size:.95rem;background:#fff;width:100%}
+.campo textarea{resize:vertical;min-height:80px;font-family:inherit}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--vinho);outline-offset:0;border-color:transparent}
+.campo .opc{font-weight:400;color:var(--suave)}
+.lgpd{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--suave);grid-column:1/-1}
+.lgpd input{margin-top:3px;accent-color:var(--vinho);width:18px;height:18px;flex:none}
+.form-ok{display:none;text-align:center;padding:24px 8px}
+.form-ok.on{display:block}
+.form-ok .selo{width:58px;height:58px;border-radius:50%;background:#e8f6ee;color:var(--verde);display:grid;place-items:center;margin:0 auto 12px}
+.form-ok .selo svg{width:30px;height:30px}
+.form-ok h3{margin-bottom:6px}
+.form-ok .pos{display:inline-block;margin:12px 0;background:var(--creme);border-radius:10px;padding:10px 18px;font-weight:700;color:var(--vinho)}
+.caixa-form{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px rgba(34,26,27,.06)}
+.dois-col{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(20px,4vw,48px);align-items:start}
+.lista-check{list-style:none;display:grid;gap:10px;margin-top:16px}
+.lista-check li{display:flex;gap:10px;align-items:flex-start}
+.lista-check svg{width:20px;height:20px;color:var(--verde);flex:none;margin-top:2px}
+.sec-creme{background:var(--creme)}
+.btn-fila{background:var(--vinho);color:#fff;width:100%}.btn-fila:hover{background:var(--vinho-esc)}
+.mini-link{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--linha);background:#fff;border-radius:6px;padding:5px 9px;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--tinta)}
+.mini-link:hover{border-color:var(--vinho);color:var(--vinho)}
+.mini-link svg{width:14px;height:14px}
+.rodape-card{flex-wrap:wrap;gap:8px}
+#filaModal .painel{max-width:620px;width:calc(100% - 24px);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(18px,3vw,28px);display:block}
+#filaModal .fila-topo{display:flex;gap:12px;align-items:center;background:var(--creme);border-radius:10px;padding:10px;margin:6px 0 18px}
+#filaModal .fila-topo img{width:72px;height:56px;object-fit:cover;border-radius:6px}
+#filaModal .fila-topo b{display:block;color:var(--tinta);font-size:.95rem}
+#filaModal .fila-topo small{color:var(--suave)}
+@media(max-width:760px){.form-grid,.dois-col{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -429,7 +462,7 @@ footer a:hover{color:#fff}
     <nav class="menu">
       <a href="#imoveis">Imóveis</a>
       <a href="#loteamentos">Loteamentos</a>
-      <a href="#avaliacoes">Avaliações</a>
+      <a href="#anunciar">Anunciar</a>
       <a href="#perguntas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -481,6 +514,34 @@ footer a:hover{color:#fff}
     <div class="contagem" id="contagem"></div>
     <div class="grade" id="grade"></div>
     <p class="aviso">Valores e disponibilidade conforme divulgado pela imobiliária. Confirme com o corretor antes de visitar.</p>
+  </div>
+</section>
+
+<section class="sec sec-creme" id="avise">
+  <div class="wrap dois-col">
+    <div>
+      <div class="titulo"><small>Avise-me quando chegar</small><h2>Não achou o imóvel ideal? A gente te avisa.</h2>
+      <p>Conte o que você procura. Quando entrar um imóvel com esse perfil, o corretor manda direto no seu WhatsApp.</p></div>
+      <ul class="lista-check">
+        <li><svg><use href="#i-check"/></svg>Você fica sabendo antes de sair nas redes sociais</li>
+        <li><svg><use href="#i-check"/></svg>Só recebe imóveis do perfil que escolheu</li>
+        <li><svg><use href="#i-check"/></svg>Sem custo e sem compromisso</li>
+      </ul>
+    </div>
+    <div class="caixa-form">
+      <form id="formAvise" class="form-grid" novalidate>
+        <label class="campo full">Nome completo<input name="nome" required autocomplete="name"></label>
+        <label class="campo">WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="(34) 99999-9999"></label>
+        <label class="campo">E-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label class="campo">Tipo de imóvel<select name="tipo"><option>Qualquer</option><option>Casa</option><option>Apartamento</option><option>Terreno / lote</option><option>Chácara</option><option>Sala comercial</option></select></label>
+        <label class="campo">Valor até<select name="valor"><option value="">Qualquer valor</option><option value="300000">R$ 300 mil</option><option value="500000">R$ 500 mil</option><option value="700000">R$ 700 mil</option><option value="1000000">R$ 1 milhão</option><option value="99000000">Acima de R$ 1 milhão</option></select></label>
+        <label class="campo">Bairro ou cidade <span class="opc">(opcional)</span><input name="bairro" placeholder="Ex.: Centro, Frutal"></label>
+        <label class="campo">Quartos<select name="quartos"><option value="">Tanto faz</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
+        <label class="lgpd"><input type="checkbox" name="ok" required>Autorizo a Imobiliária Frutal a guardar meus dados e entrar em contato sobre imóveis, conforme a LGPD.</label>
+        <button class="btn btn-vinho full" type="submit">Quero ser avisado</button>
+      </form>
+      <div class="form-ok" id="okAvise"><div class="selo"><svg><use href="#i-check"/></svg></div><h3>Pronto, você está na lista!</h3><p>Quando chegar um imóvel com esse perfil, avisamos no seu WhatsApp.</p></div>
+    </div>
   </div>
 </section>
 
@@ -546,6 +607,35 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="sec" id="anunciar">
+  <div class="wrap dois-col">
+    <div>
+      <div class="titulo"><small>Anuncie seu imóvel</small><h2>Quer vender ou alugar? Cadastre seu imóvel.</h2>
+      <p>Preencha os dados abaixo. O corretor Uarles Teodoro (CRECI-MG 38698) analisa, faz a avaliação e entra em contato para combinar a visita e as fotos.</p></div>
+      <ul class="lista-check">
+        <li><svg><use href="#i-check"/></svg>Avaliação para vender pelo valor justo</li>
+        <li><svg><use href="#i-check"/></svg>Divulgação no site, no Instagram e no Facebook</li>
+        <li><svg><use href="#i-check"/></svg>Acompanhamento da negociação até a escritura</li>
+      </ul>
+    </div>
+    <div class="caixa-form">
+      <form id="formAnuncio" class="form-grid" novalidate>
+        <label class="campo full">Nome completo do proprietário<input name="nome" required autocomplete="name"></label>
+        <label class="campo">WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="(34) 99999-9999"></label>
+        <label class="campo">E-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label class="campo">Quero<select name="fin"><option>Vender</option><option>Alugar</option><option>Vender ou alugar</option></select></label>
+        <label class="campo">Tipo de imóvel<select name="tipo"><option>Casa</option><option>Apartamento</option><option>Terreno / lote</option><option>Chácara / sítio</option><option>Sala comercial</option></select></label>
+        <label class="campo">Bairro e cidade<input name="bairro" required placeholder="Ex.: Eldorado, Frutal"></label>
+        <label class="campo">Valor pretendido <span class="opc">(opcional)</span><input name="valor" inputmode="numeric" placeholder="Ex.: R$ 450.000"></label>
+        <label class="campo full">Conte sobre o imóvel<textarea name="desc" placeholder="Quartos, banheiros, área, garagem, se é financiável…"></textarea></label>
+        <label class="lgpd"><input type="checkbox" name="ok" required>Autorizo a Imobiliária Frutal a guardar meus dados e entrar em contato sobre o meu imóvel, conforme a LGPD.</label>
+        <button class="btn btn-vinho full" type="submit">Enviar meu imóvel para avaliação</button>
+      </form>
+      <div class="form-ok" id="okAnuncio"><div class="selo"><svg><use href="#i-check"/></svg></div><h3>Recebemos o seu imóvel!</h3><p>O corretor vai entrar em contato pelo WhatsApp para combinar a avaliação. Se já tiver fotos, pode mandar por lá.</p><a class="btn btn-zap" id="okAnuncioZap" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Mandar fotos pelo WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="perguntas">
   <div class="wrap">
     <div class="titulo"><small>Perguntas frequentes</small><h2>Dúvidas sobre comprar, vender e visitar imóveis</h2></div>
@@ -580,7 +670,7 @@ footer a:hover{color:#fff}
     </div>
     <div>
       <h4>Imóveis</h4>
-      <ul><li><a href="#imoveis">Casas à venda</a></li><li><a href="#loteamentos">Loteamentos</a></li><li><a href="#" id="linkAnunciar">Anunciar meu imóvel</a></li></ul>
+      <ul><li><a href="#imoveis">Casas à venda</a></li><li><a href="#loteamentos">Loteamentos</a></li><li><a href="#" id="linkAnunciar">Anunciar meu imóvel</a></li><li><a href="#avise">Avise-me quando chegar</a></li></ul>
     </div>
     <div>
       <h4>Dados da empresa</h4>
@@ -621,6 +711,28 @@ footer a:hover{color:#fff}
         </div>
       </div>
     </div>
+  </div>
+</div>
+<div class="modal" id="filaModal" aria-hidden="true">
+  <div class="fundo" data-ffechar></div>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="fTitulo">
+    <button class="fechar" data-ffechar aria-label="Fechar">×</button>
+    <h3 id="fTitulo">Quero falar sobre este imóvel</h3>
+    <div class="fila-topo" id="fImovel"></div>
+    <form id="formFila" class="form-grid" novalidate>
+      <p class="full" style="font-size:.9rem;color:var(--suave)">Preencha seus dados para entrar na lista de atendimento. Os corretores atendem por ordem de chegada.</p>
+      <label class="campo full">Nome completo<input name="nome" required autocomplete="name"></label>
+      <label class="campo">WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="(34) 99999-9999"></label>
+      <label class="campo">E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="campo">O que você quer?<select name="objetivo"><option>Agendar uma visita</option><option>Mais informações e fotos</option><option>Saber sobre financiamento</option><option>Fazer uma proposta</option></select></label>
+      <label class="campo">Forma de pagamento<select name="pagamento"><option>Ainda não sei</option><option>À vista</option><option>Financiamento</option><option>Permuta (troca)</option></select></label>
+      <label class="campo">Melhor horário para contato<select name="horario"><option>Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+      <label class="campo">Prefere contato por<select name="canal"><option>WhatsApp</option><option>Ligação</option><option>E-mail</option></select></label>
+      <label class="campo full">Mensagem <span class="opc">(opcional)</span><textarea name="msg" placeholder="Alguma dúvida sobre o imóvel?"></textarea></label>
+      <label class="lgpd"><input type="checkbox" name="ok" required>Autorizo a Imobiliária Frutal a guardar meus dados e entrar em contato sobre este imóvel, conforme a LGPD.</label>
+      <button class="btn btn-vinho full" type="submit">Entrar na lista de atendimento</button>
+    </form>
+    <div class="form-ok" id="okFila"><div class="selo"><svg><use href="#i-check"/></svg></div><h3 id="okFilaTit">Você está na lista!</h3><div class="pos" id="okFilaPos"></div><p>Um corretor da Imobiliária Frutal vai falar com você pelo canal que você escolheu. Guarde o código do imóvel para agilizar o atendimento.</p><button class="btn btn-linha" type="button" data-ffechar style="margin-top:14px">Voltar aos imóveis</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -664,6 +776,7 @@ const IMOVEIS = [
   { cod:"10", titulo:"Alto dos Ipês", tipo:"Loteamento", local:"Itapagipe – MG", preco:54900, aPartir:true, destaque:true,
     dados:["Loteamento","135 m²"], fotos:[IPES], banner:IPES, resumo:"Loteamento em Itapagipe, a partir de R$ 54.900." }
 ];
+try{JSON.parse(localStorage.getItem("fr_novos")||"[]").forEach(n=>{if(!IMOVEIS.some(x=>x.cod===n.cod))IMOVEIS.push(n)})}catch(e){}
 
 const $ = s => document.querySelector(s);
 const TITULO = document.title;
@@ -736,6 +849,7 @@ function card(i){
     <span class="preco-txt" style="display:none">${precoTxt(i)}</span></div>
   <div class="rodape-card"><span class="cod">Cód. ${i.cod}</span>
     <a class="mini-zap" href="${zapLink(msgImovel(i))}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg class="ico"><use href="#i-zap"/></svg>Perguntar</a>
+    <button class="mini-link" type="button" data-copiar="${i.cod}" onclick="event.stopPropagation()"><svg><use href="#i-share"/></svg>Copiar link</button>
     <span class="det-link">Ver fotos e detalhes →</span></div></article>`;
 }
 function lista(){
@@ -754,7 +868,7 @@ function lista(){
 
 /* detalhes */
 let fotosAtual=[];
-function abrir(cod,marcar=true){
+var abrir=function(cod,marcar=true){
   const i=IMOVEIS.find(x=>x.cod===cod); if(!i)return;
   fotosAtual=i.fotos.length?i.fotos:[null];
   $("#mSlides").innerHTML=fotosAtual.map(f=>`<div>${semFoto}${fotoTag(f,i.titulo)}</div>`).join("");
@@ -772,7 +886,7 @@ function abrir(cod,marcar=true){
   $("#modal").classList.add("on"); $("#modal").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
   if(marcar) history.replaceState(null,"","#"+slugDe(i));
   document.title=`${i.titulo} em ${i.local.split(/[–(]/)[0].trim()} – ${precoTxt(i)} | Imobiliária Frutal`;
-}
+};
 function fechar(){ $("#modal").classList.remove("on"); $("#modal").setAttribute("aria-hidden","true"); document.body.style.overflow=""; if(location.hash.length>1) history.replaceState(null,"",location.pathname); document.title=TITULO }
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),3200)}
 async function compartilhar(i){
@@ -788,7 +902,7 @@ document.querySelectorAll("[data-fechar]").forEach(b=>b.onclick=fechar);
 document.addEventListener("keydown",e=>{ if(!$("#modal").classList.contains("on"))return; if(e.key==="Escape")fechar(); if(e.key==="ArrowRight")passo(1); if(e.key==="ArrowLeft")passo(-1) });
 
 /* eventos */
-$("#grade").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)abrir(c.dataset.cod)});
+$("#grade").addEventListener("click",e=>{if(e.target.closest("[data-copiar],.mini-zap"))return;const c=e.target.closest(".card");if(c)abrir(c.dataset.cod)});
 $("#grade").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&e.key==="Enter")abrir(c.dataset.cod)});
 $("#abas").addEventListener("click",e=>{const b=e.target.closest(".aba");if(!b)return;estado.tipo=b.dataset.v;estado.filtro="";lista()});
 $("#ordem").onchange=e=>{estado.ordem=e.target.value;lista()};
@@ -797,7 +911,7 @@ $("#busca").onsubmit=e=>{e.preventDefault();estado.q=$("#q").value.trim();estado
 
 lista();
 /* abre o imóvel pelo link personalizado (#casa-no-gran-ville-gran-ville) ou pelo antigo (#imovel-02) */
-const SECOES=["imoveis","loteamentos","sobre","avaliacoes","perguntas","contato"];
+const SECOES=["avise","anunciar","imoveis","loteamentos","sobre","avaliacoes","perguntas","contato"];
 function pelaUrl(){
   const h=decodeURIComponent(location.hash.slice(1)); if(!h||SECOES.includes(h))return;
   const i=IMOVEIS.find(x=>slugDe(x)===h||("imovel-"+x.cod)===h);
@@ -807,6 +921,66 @@ function pelaUrl(){
   $("#imoveis").scrollIntoView();
 }
 pelaUrl(); window.addEventListener("hashchange",pelaUrl);
+
+/* ===== NOVOS RECURSOS (prévia) =====
+   Na prévia os cadastros ficam salvos neste navegador (localStorage) e aparecem no /painel/.
+   Na versão final, vão para um banco de dados e o painel mostra os cadastros de todos os aparelhos. */
+const DB={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Não foi possível salvar neste navegador.")}}};
+const so=t=>String(t||"").replace(/\D/g,"");
+const telOk=t=>so(t).length>=10;
+function copiarTxt(t,msg){
+  const ok=()=>toast(msg||"Link copiado!");
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,()=>velho())}else velho();
+  function velho(){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){prompt("Copie o link:",t)}a.remove()}
+}
+const copiarLink=i=>copiarTxt(urlDe(i),`Link do imóvel cód. ${i.cod} copiado!`);
+function validar(f){
+  for(const el of f.querySelectorAll("[required]")){
+    const v=el.type==="checkbox"?el.checked:el.value.trim();
+    const bad=!v||(el.name==="tel"&&!telOk(el.value))||(el.type==="email"&&!/^\S+@\S+\.\S+$/.test(el.value));
+    if(bad){el.focus();toast(el.type==="checkbox"?"Marque a autorização para continuar.":el.name==="tel"?"Confira o WhatsApp com DDD.":el.type==="email"?"Confira o e-mail.":"Preencha todos os campos.");return null}
+  }
+  const d=Object.fromEntries(new FormData(f));delete d.ok;d.criado=Date.now();d.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);return d;
+}
+
+/* copiar link nos cards e no detalhe */
+$("#grade").addEventListener("click",e=>{const b=e.target.closest("[data-copiar]");if(!b)return;e.stopPropagation();copiarLink(IMOVEIS.find(x=>x.cod===b.dataset.copiar))},true);
+$("#mShare").insertAdjacentHTML("afterend",`<button class="btn btn-linha" id="mCopiar" type="button"><svg class="ico"><use href="#i-share"/></svg>Copiar link</button>`);
+$("#mShare").style.display="none";
+document.querySelector("#modal .acoes").insertAdjacentHTML("afterbegin",`<button class="btn btn-fila" id="mFila" type="button"><svg class="ico"><use href="#i-casa2"/></svg>Quero falar sobre este imóvel</button>`);
+let imovelAberto=null;
+const abrirOrig=abrir;
+abrir=function(cod,marcar){abrirOrig(cod,marcar);imovelAberto=IMOVEIS.find(x=>x.cod===cod);$("#mCopiar").onclick=()=>copiarLink(imovelAberto);$("#mFila").onclick=()=>abrirFila(imovelAberto)};
+
+/* lista de espera */
+function abrirFila(i){
+  const f=$("#formFila");f.reset();f.style.display="";$("#okFila").classList.remove("on");f.dataset.cod=i.cod;
+  const foto=Array.isArray(i.fotos[0])?i.fotos[0][0]:i.fotos[0];
+  $("#fImovel").innerHTML=`${foto?`<img src="${foto}" alt="">`:""}<div><b>${esc(i.titulo)}</b><small>Cód. ${i.cod} · ${esc(i.local)} · ${precoTxt(i)}</small></div>`;
+  $("#filaModal").classList.add("on");$("#filaModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  setTimeout(()=>f.nome.focus(),50);
+}
+function fecharFila(){$("#filaModal").classList.remove("on");$("#filaModal").setAttribute("aria-hidden","true");if(!$("#modal").classList.contains("on"))document.body.style.overflow=""}
+document.querySelectorAll("[data-ffechar]").forEach(b=>b.onclick=fecharFila);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#filaModal").classList.contains("on")){e.stopImmediatePropagation();fecharFila()}},true);
+$("#formFila").onsubmit=e=>{
+  e.preventDefault();const f=e.target,d=validar(f);if(!d)return;
+  const i=IMOVEIS.find(x=>x.cod===f.dataset.cod);
+  Object.assign(d,{cod:i.cod,imovel:i.titulo,local:i.local,status:"aguardando"});
+  const fila=DB.get("fr_fila");fila.push(d);DB.set("fr_fila",fila);
+  const pos=fila.filter(x=>x.status==="aguardando").length;
+  f.style.display="none";$("#okFila").classList.add("on");
+  $("#okFilaTit").textContent=`Pronto, ${d.nome.trim().split(/\s+/)[0]}! Você está na lista.`;
+  $("#okFilaPos").textContent=`Sua posição: ${pos}º · Imóvel cód. ${i.cod}`;
+};
+
+/* avise-me e anuncie */
+$("#formAvise").onsubmit=e=>{e.preventDefault();const d=validar(e.target);if(!d)return;const l=DB.get("fr_alertas");l.push(d);DB.set("fr_alertas",l);e.target.style.display="none";$("#okAvise").classList.add("on")};
+$("#formAnuncio").onsubmit=e=>{e.preventDefault();const d=validar(e.target);if(!d)return;d.status="novo";const l=DB.get("fr_anuncios");l.push(d);DB.set("fr_anuncios",l);e.target.style.display="none";$("#okAnuncio").classList.add("on");
+  $("#okAnuncioZap").href=zapLink(`Olá, Imobiliária Frutal! Sou ${d.nome} e acabei de cadastrar no site meu imóvel (${d.tipo} – ${d.bairro}) para ${d.fin.toLowerCase()}. Seguem as fotos:`)};
+["#btnAnunciar","#linkAnunciar"].forEach(s=>{const a=$(s);a.href="#anunciar";a.removeAttribute("target")});
+if($("#modal").classList.contains("on"))pelaUrl();
+
 }
 </script>
 </body>
