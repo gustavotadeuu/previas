@@ -80,6 +80,7 @@ a{color:inherit}
 .copia textarea,.copia input{flex:1;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;font-size:.84rem;background:var(--creme)}
 .copia textarea{min-height:92px}
 .rotulo{font-size:.8rem;font-weight:700;color:var(--tinta);margin-top:6px}
+.arte-fundo{position:fixed;inset:0;background:rgba(15,6,8,.6);z-index:40;display:grid;place-items:center;padding:16px;overflow:auto}.arte-fundo[hidden]{display:none}.arte-caixa{background:#fff;border-radius:16px;padding:20px;width:min(900px,100%);max-height:calc(100vh - 32px);overflow:auto}.arte-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}.arte-grid canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--linha);display:block;margin:6px 0 10px;background:var(--creme)}.arte-grid .btn{width:100%}@media(max-width:700px){.arte-grid{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:8px;font-size:.88rem;opacity:0;transition:.2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 @media(max-width:900px){.item{grid-template-columns:40px 1fr;}.item .det,.item .acoes{grid-column:1/-1}.acoes{justify-content:flex-start}.resumo{grid-template-columns:repeat(2,1fr)}.cad{grid-template-columns:1fr}}
@@ -112,6 +113,10 @@ a{color:inherit}
     <div id="tela"></div>
   </main>
 </div>
+<div class="arte-fundo" id="arteM" hidden><div class="arte-caixa"><div class="barra" style="margin:0 0 12px"><h2 id="arteTit">Arte do post</h2><button class="btn b-linha" id="arteX">Fechar</button></div>
+<div class="arte-grid"><div><div class="rotulo">Feed (1080 × 1350)</div><canvas id="cvFeed" width="1080" height="1350"></canvas><button class="btn b-vinho" id="baixaFeed">Baixar imagem do feed</button></div>
+<div><div class="rotulo">Stories (1080 × 1920)</div><canvas id="cvSt" width="1080" height="1920"></canvas><button class="btn b-vinho" id="baixaSt">Baixar imagem do Stories</button></div></div>
+<p class="sub" style="font-size:.82rem;color:var(--suave);margin-top:10px">A arte usa a primeira foto do imóvel. Depois de baixar, é só postar com a legenda pronta.</p></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -143,7 +148,9 @@ const ZAP="5534999741188";
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-const precoTxt=i=>i.preco==null?"Consulte":(i.aPartir?"A partir de ":"")+brl(i.preco);
+const precoTxt=i=>i.preco==null?"Consulte":(i.fin==="Aluguel"?brl(i.preco)+"/mês":(i.aPartir?"A partir de ":"")+brl(i.preco));
+const STATUS=()=>{try{return JSON.parse(localStorage.getItem("fr_status")||"{}")}catch(e){return{}}};
+const setStatus=(cod,v)=>{const s=STATUS();if(v)s[cod]=v;else delete s[cod];localStorage.setItem("fr_status",JSON.stringify(s))};
 const slugify=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const slugDe=i=>slugify(i.titulo+" "+i.local.split(/[–(]/)[0]);
 const urlDe=i=>SITE+"#"+slugDe(i);
@@ -165,12 +172,12 @@ $("#fLogin").onsubmit=e=>{e.preventDefault();const u=e.target.u.value.trim().toL
 $("#sair").onclick=()=>{sessionStorage.removeItem("fr_user");location.reload()};
 
 let aba="fila",filtroFila="ativos";
-const ABAS=[["fila","Lista de espera"],["avise","Avise-me"],["anuncios","Anúncios recebidos"],["imoveis","Imóveis e links"],["novo","Cadastrar imóvel"]];
-function contagens(){return{fila:DB.get("fr_fila").filter(x=>x.status!=="concluido").length,avise:DB.get("fr_alertas").length,anuncios:DB.get("fr_anuncios").filter(x=>x.status==="novo").length,imoveis:todos().length,novo:""}}
+const ABAS=[["fila","Lista de espera"],["visitas","Visitas"],["avise","Avise-me"],["anuncios","Anúncios recebidos"],["imoveis","Imóveis e links"],["novo","Cadastrar imóvel"],["resumo","Resumo do mês"]];
+function contagens(){return{fila:DB.get("fr_fila").filter(x=>x.status!=="concluido").length,avise:DB.get("fr_alertas").length,anuncios:DB.get("fr_anuncios").filter(x=>x.status==="novo").length,imoveis:todos().length,novo:"",visitas:DB.get("fr_visitas").filter(x=>x.status==="pendente").length,resumo:""}}
 function render(){
   const c=contagens();
   $("#abas").innerHTML=ABAS.map(([k,n])=>`<button class="aba${aba===k?" on":""}" data-a="${k}">${n}${c[k]!==""?` <i>${c[k]}</i>`:""}</button>`).join("");
-  ({fila:telaFila,avise:telaAvise,anuncios:telaAnuncios,imoveis:telaImoveis,novo:telaNovo})[aba]();
+  ({fila:telaFila,visitas:telaVisitas,avise:telaAvise,anuncios:telaAnuncios,imoveis:telaImoveis,novo:telaNovo,resumo:telaResumo})[aba]();
 }
 $("#abas").onclick=e=>{const b=e.target.closest(".aba");if(b){aba=b.dataset.a;render()}};
 
@@ -239,14 +246,16 @@ function legenda(i){return `🏡 ${i.titulo}\n📍 ${i.local}\n💰 ${precoTxt(i
 function telaImoveis(){
   const l=todos(), novos=DB.get("fr_novos").map(n=>n.cod);
   $("#tela").innerHTML=`<div class="barra"><h2>Imóveis no site (${l.length})</h2><button class="btn b-vinho" id="irNovo">+ Cadastrar imóvel</button></div><div class="lista">${l.map(i=>`<div class="imv"><img src="${capa(i)}" alt="" onerror="this.src='${IMG}logo.webp'">
-    <div><b>Cód. ${i.cod} · ${esc(i.titulo)}</b><div class="sub" style="font-size:.84rem;color:var(--suave)">${esc(i.local)} · ${precoTxt(i)}</div><div class="link">${urlDe(i)}</div></div>
-    <div class="acoes"><button class="btn b-vinho" data-cl="${i.cod}">Copiar link</button><button class="btn b-linha" data-cz="${i.cod}">Link do WhatsApp</button><button class="btn b-linha" data-cg="${i.cod}">Legenda do post</button><a class="btn b-linha" href="${urlDe(i)}" target="_blank">Abrir</a>${novos.includes(i.cod)?`<button class="btn b-perigo" data-vend="${i.cod}">Vendido</button>`:""}</div></div>`).join("")}</div>`;
+    <div><b>Cód. ${i.cod} · ${esc(i.titulo)}</b>${STATUS()[i.cod]==="vendido"?' <span class="tag t-concluido">Vendido</span>':""}${i.fin==="Aluguel"?' <span class="tag t-atendimento">Aluguel</span>':""}<div class="sub" style="font-size:.84rem;color:var(--suave)">${esc(i.local)} · ${precoTxt(i)}</div><div class="link">${urlDe(i)}</div></div>
+    <div class="acoes"><button class="btn b-vinho" data-cl="${i.cod}">Copiar link</button><button class="btn b-linha" data-cz="${i.cod}">Link do WhatsApp</button><button class="btn b-linha" data-cg="${i.cod}">Legenda do post</button><a class="btn b-linha" href="${urlDe(i)}" target="_blank">Abrir</a><button class="btn b-linha" data-arte="${i.cod}">Arte do post</button>${STATUS()[i.cod]==="vendido"?`<button class="btn b-zap" data-disp="${i.cod}">Marcar disponível</button>`:`<button class="btn b-perigo" data-vendido="${i.cod}">Marcar vendido</button>`}</div></div>`).join("")}</div>`;
   $("#irNovo").onclick=()=>{aba="novo";render()};
   const ach=c=>todos().find(x=>x.cod===c);
   document.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>copiar(urlDe(ach(b.dataset.cl)),"Link do imóvel copiado!"));
   document.querySelectorAll("[data-cz]").forEach(b=>b.onclick=()=>copiar(zapImovel(ach(b.dataset.cz)),"Link do WhatsApp copiado!"));
   document.querySelectorAll("[data-cg]").forEach(b=>b.onclick=()=>copiar(legenda(ach(b.dataset.cg)),"Legenda copiada!"));
-  document.querySelectorAll("[data-vend]").forEach(b=>b.onclick=()=>{if(confirm("Marcar como vendido e tirar do site?")){DB.set("fr_novos",DB.get("fr_novos").filter(x=>x.cod!==b.dataset.vend));render()}});
+  document.querySelectorAll("[data-vendido]").forEach(b=>b.onclick=()=>{setStatus(b.dataset.vendido,"vendido");toast("Marcado como vendido no site.");render()});
+  document.querySelectorAll("[data-disp]").forEach(b=>b.onclick=()=>{setStatus(b.dataset.disp,null);toast("Imóvel disponível de novo.");render()});
+  document.querySelectorAll("[data-arte]").forEach(b=>b.onclick=()=>abrirArte(ach(b.dataset.arte)));
 }
 
 /* ---------- cadastro único ---------- */
@@ -259,8 +268,9 @@ function telaNovo(){
   <div class="result" id="res"></div>
   <form class="cad" id="fNovo">
     <label class="campo full">Título<input name="titulo" required placeholder="Ex.: Casa com 3 quartos e piscina"></label>
+    <label class="campo">Finalidade<select name="fin"><option>Venda</option><option>Aluguel</option></select></label>
     <label class="campo">Tipo<select name="tipo"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Chácara</option><option>Sala comercial</option><option>Loteamento</option></select></label>
-    <label class="campo">Valor (R$)<input name="preco" inputmode="numeric" placeholder="Ex.: 450000 (vazio = Consulte)"></label>
+    <label class="campo">Valor (R$; no aluguel, por mês)<input name="preco" inputmode="numeric" placeholder="Ex.: 450000 (vazio = Consulte)"></label>
     <label class="campo full">Bairro e cidade<input name="local" required placeholder="Ex.: Eldorado – Frutal"></label>
     <label class="campo full">Características (separe por vírgula)<input name="dados" required placeholder="Ex.: 3 quartos, 1 suíte, Piscina, Garagem 2 carros"></label>
     <label class="campo full">Fotos (a primeira é a capa)<input type="file" accept="image/*" multiple id="fFotos"></label>
@@ -271,7 +281,7 @@ function telaNovo(){
   $("#fFotos").onchange=async e=>{fotosNovas=[];for(const f of [...e.target.files].slice(0,6))fotosNovas.push(await reduz(f));$("#prev").innerHTML=fotosNovas.map(f=>`<img src="${f}">`).join("")};
   $("#fNovo").onsubmit=e=>{e.preventDefault();const f=e.target;
     const preco=parseInt(f.preco.value.replace(/\D/g,""))||null;
-    const i={cod:prox,titulo:f.titulo.value.trim(),tipo:f.tipo.value,local:f.local.value.trim(),preco,destaque:f.destaque.checked,dados:f.dados.value.split(",").map(s=>s.trim()).filter(Boolean),fotos:fotosNovas.length?fotosNovas:[]};
+    const i={cod:prox,fin:f.fin.value,titulo:f.titulo.value.trim(),tipo:f.tipo.value,local:f.local.value.trim(),preco,destaque:f.destaque.checked,dados:f.dados.value.split(",").map(s=>s.trim()).filter(Boolean),fotos:fotosNovas.length?fotosNovas:[]};
     const l=DB.get("fr_novos");l.push(i);if(!DB.set("fr_novos",l))return;
     const quem=DB.get("fr_alertas").filter(a=>combina(a,i));
     const r=$("#res");r.classList.add("on");f.style.display="none";
@@ -289,6 +299,74 @@ function telaNovo(){
   };
 }
 
+
+/* ---------- visitas ---------- */
+function telaVisitas(){
+  const l=DB.get("fr_visitas").sort((a,b)=>(a.dia+a.hora).localeCompare(b.dia+b.hora));
+  const fmtDia=d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+  $("#tela").innerHTML=`<div class="barra"><h2>Pedidos de visita (${l.length})</h2></div><div class="lista">${l.length?l.map(v=>`<div class="item ${v.status==="pendente"?"amarelo":v.status==="confirmada"?"verde":"feito"}">
+    <div class="num" style="font-size:.8rem;text-align:center;line-height:1.1">${fmtDia(v.dia).replace(/\.,? /," ")}</div>
+    <div><h3>${esc(v.nome)}</h3><div class="sub">${esc(v.tel)} · ${esc(v.email)}</div><span class="tag ${v.status==="pendente"?"t-atendimento":v.status==="confirmada"?"t-concluido":"t-concluido"}">${{pendente:"A confirmar",confirmada:"Confirmada",feita:"Visita feita"}[v.status]}</span></div>
+    <div class="det"><b>${fmtDia(v.dia)} às ${esc(v.hora)}</b><div>Cód. ${esc(v.cod)} · ${esc(v.imovel)}</div>${v.msg?`<div>“${esc(v.msg)}”</div>`:""}</div>
+    <div class="det"><div class="sub">Pedido em ${data(v.criado)}</div></div>
+    <div class="acoes">${v.status==="pendente"?`<a class="btn b-zap" data-vconf="${v.id}" target="_blank" rel="noopener" href="${zapCli(v.tel,`Olá, ${primeiro(v.nome)}! Aqui é da Imobiliária Frutal. Sua visita ao imóvel cód. ${v.cod} – ${v.imovel} está confirmada para ${fmtDia(v.dia)} às ${v.hora}. Até lá!`)}">Confirmar no WhatsApp</a>`:""}
+    ${v.status==="confirmada"?`<button class="btn b-linha" data-vfeita="${v.id}">Visita feita</button>`:""}<button class="btn b-perigo" data-vdel="${v.id}">✕</button></div></div>`).join(""):`<div class="vazio">Nenhum pedido de visita ainda. No site, cada imóvel tem o botão “Agendar uma visita”.</div>`}</div>`;
+  const muda=(id,fn)=>{const l=DB.get("fr_visitas");const x=l.find(y=>y.id===id);if(x){fn(x);DB.set("fr_visitas",l);render()}};
+  document.querySelectorAll("[data-vconf]").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>muda(b.dataset.vconf,x=>x.status="confirmada"),50)));
+  document.querySelectorAll("[data-vfeita]").forEach(b=>b.onclick=()=>muda(b.dataset.vfeita,x=>x.status="feita"));
+  document.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=()=>{if(confirm("Excluir este pedido de visita?")){DB.set("fr_visitas",DB.get("fr_visitas").filter(x=>x.id!==b.dataset.vdel));render()}});
+}
+
+/* ---------- resumo do mês ---------- */
+function telaResumo(){
+  const d=new Date(),ini=new Date(d.getFullYear(),d.getMonth(),1).getTime();
+  const doMes=k=>DB.get(k).filter(x=>x.criado>=ini);
+  const fila=doMes("fr_fila"),vis=doMes("fr_visitas"),av=doMes("fr_alertas"),an=doMes("fr_anuncios");
+  const conc=fila.filter(x=>x.status==="concluido").length;
+  const vend=Object.values(STATUS()).filter(v=>v==="vendido").length;
+  const cont={};[...fila,...vis].forEach(x=>{const k=x.cod+" · "+x.imovel;cont[k]=(cont[k]||0)+1});
+  const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,5),max=top.length?top[0][1]:1;
+  const mes=d.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  $("#tela").innerHTML=`<div class="barra"><h2>Resumo de ${mes}</h2></div>
+  <div class="resumo"><div><b>${fila.length}</b><span>clientes na lista de espera</span></div><div><b>${conc}</b><span>atendimentos concluídos</span></div><div><b>${vis.length}</b><span>pedidos de visita</span></div><div><b>${av.length+an.length}</b><span>avise-me e anúncios recebidos</span></div></div>
+  <div class="resumo" style="grid-template-columns:repeat(2,1fr)"><div><b>${vend}</b><span>imóveis marcados como vendidos</span></div><div><b>${fila.length?Math.round(conc/fila.length*100):0}%</b><span>dos contatos do mês já atendidos</span></div></div>
+  <div class="barra"><h2>Imóveis que mais chamaram atenção</h2></div>
+  <div class="lista">${top.length?top.map(([k,n])=>`<div class="imv" style="grid-template-columns:1fr auto"><div><b>${esc(k)}</b><div style="height:8px;background:var(--creme);border-radius:4px;margin-top:8px"><div style="height:8px;width:${Math.round(n/max*100)}%;background:var(--vinho);border-radius:4px"></div></div></div><b>${n} contato${n>1?"s":""}</b></div>`).join(""):`<div class="vazio">Ainda sem contatos neste mês.</div>`}</div>`;
+}
+
+/* ---------- arte do post ---------- */
+let arteAtual=null;
+function carregaImg(src){return new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
+function cobre(ctx,im,x,y,w,h){const k=Math.max(w/im.width,h/im.height),iw=im.width*k,ih=im.height*k;ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+function quebra(ctx,t,max){const p=t.split(" ");const l=[];let a="";for(const w of p){const n=a?a+" "+w:w;if(ctx.measureText(n).width>max&&a){l.push(a);a=w}else a=n}if(a)l.push(a);return l}
+async function desenha(cv,i,foto,logo){
+  const c=cv.getContext("2d"),W=cv.width,H=cv.height,F="Inter,system-ui,sans-serif",M="Montserrat,Inter,sans-serif";
+  c.fillStyle="#4f0e18";c.fillRect(0,0,W,H);
+  const fh=Math.round(H*(H>W*1.5?.58:.5));
+  if(foto){c.save();c.beginPath();c.rect(0,0,W,fh);c.clip();cobre(c,foto,0,0,W,fh);c.restore()}else{c.fillStyle="#7a1626";c.fillRect(0,0,W,fh)}
+  const g=c.createLinearGradient(0,fh-260,0,fh);g.addColorStop(0,"rgba(79,14,24,0)");g.addColorStop(1,"rgba(79,14,24,1)");c.fillStyle=g;c.fillRect(0,fh-260,W,260);
+  if(logo){const lw=220,lh=lw*logo.height/logo.width;c.fillStyle="#fff";c.beginPath();c.roundRect(48,48,lw+40,lh+30,22);c.fill();c.drawImage(logo,68,63,lw,lh)}
+  if(STATUS()[i.cod]==="vendido"){c.fillStyle="#fff";c.beginPath();c.roundRect(W-330,56,280,74,37);c.fill();c.fillStyle="#7a1626";c.font=`800 40px ${M}`;c.textAlign="center";c.fillText("VENDIDO",W-190,107);c.textAlign="left"}
+  let y=fh+30;const pad=64;
+  c.fillStyle="rgba(255,255,255,.75)";c.font=`600 34px ${F}`;c.fillText(`${i.fin==="Aluguel"?"Para alugar":i.tipo} · Cód. ${i.cod}`,pad,y+30);y+=78;
+  c.fillStyle="#fff";c.font=`800 64px ${M}`;for(const l of quebra(c,i.titulo,W-pad*2).slice(0,2)){c.fillText(l,pad,y+56);y+=74}
+  c.fillStyle="rgba(255,255,255,.85)";c.font=`500 36px ${F}`;c.fillText(i.local.split("(")[0].trim(),pad,y+40);y+=92;
+  c.fillStyle="#ffd6dc";c.font=`800 82px ${M}`;c.fillText(precoTxt(i),pad,y+70);y+=110;
+  c.fillStyle="rgba(255,255,255,.9)";c.font=`500 32px ${F}`;c.fillText(i.dados.slice(0,3).join("  ·  "),pad,y+30);
+  const by=H-150;c.fillStyle="#1f9d55";c.beginPath();c.roundRect(pad,by,W-pad*2,96,48);c.fill();
+  c.fillStyle="#fff";c.font=`700 38px ${F}`;c.textAlign="center";c.fillText("Chame no WhatsApp (34) 99974-1188",W/2,by+61);c.textAlign="left";
+}
+async function abrirArte(i){
+  arteAtual=i;$("#arteTit").textContent=`Arte do post · Cód. ${i.cod}`;$("#arteM").hidden=false;
+  const [foto,logo]=await Promise.all([carregaImg(capa(i)),carregaImg(IMG+"logo.webp")]);
+  const f=foto&&!/logo\.webp$/.test(capa(i))?foto:null;
+  await desenha($("#cvFeed"),i,f,logo);await desenha($("#cvSt"),i,f,logo);
+}
+function baixa(cv,nome){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},"image/jpeg",.92)}
+$("#baixaFeed").onclick=()=>baixa($("#cvFeed"),`frutal-${arteAtual.cod}-feed.jpg`);
+$("#baixaSt").onclick=()=>baixa($("#cvSt"),`frutal-${arteAtual.cod}-stories.jpg`);
+$("#arteX").onclick=()=>$("#arteM").hidden=true;
+$("#arteM").onclick=e=>{if(e.target.id==="arteM")$("#arteM").hidden=true};
 
 /* exemplos fictícios para demonstração (marcados com ex: no id) */
 function carregarExemplos(){
@@ -309,9 +387,14 @@ function carregarExemplos(){
   const an=DB.get("fr_anuncios").filter(x=>!String(x.id).startsWith("ex"));
   an.push({id:id(8),nome:"José Antônio (exemplo)",tel:"(34) 99999-0008",email:"jose@exemplo.com",fin:"Vender",tipo:"Casa",bairro:"Princesa Isabel, Frutal",valor:"R$ 420.000",desc:"3 quartos, 1 suíte, garagem para 2 carros. Aceita financiamento.",status:"novo",criado:agora-3*h});
   DB.set("fr_anuncios",an);
+  const dd=k=>{const x=new Date(Date.now()+k*864e5);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+  const vi=DB.get("fr_visitas").filter(x=>!String(x.id).startsWith("ex"));
+  vi.push({id:id(9),nome:"Mariana Oliveira (exemplo)",tel:"(34) 99999-0001",email:"mariana@exemplo.com",dia:dd(1),hora:"15:00",msg:"Vou com meu marido.",cod:"07",imovel:"Casa com 2 suítes",local:"Eldorado – Frutal",status:"pendente",criado:agora-2*h},
+          {id:id(10),nome:"Carlos Henrique (exemplo)",tel:"(34) 99999-0002",email:"carlos@exemplo.com",dia:dd(2),hora:"10:00",msg:"",cod:"02",imovel:"Casa no Gran Ville",local:"Gran Ville – Frutal",status:"confirmada",criado:agora-20*h});
+  DB.set("fr_visitas",vi);
   toast("Clientes de exemplo carregados.");render();
 }
-function limparExemplos(){["fr_fila","fr_alertas","fr_anuncios"].forEach(k=>DB.set(k,DB.get(k).filter(x=>!String(x.id).startsWith("ex"))));toast("Exemplos removidos.");render()}
+function limparExemplos(){["fr_fila","fr_alertas","fr_anuncios","fr_visitas"].forEach(k=>DB.set(k,DB.get(k).filter(x=>!String(x.id).startsWith("ex"))));toast("Exemplos removidos.");render()}
 document.getElementById("exCarregar").onclick=carregarExemplos;
 document.getElementById("exLimpar").onclick=limparExemplos;
 if(sessionStorage.getItem("fr_user")&&USERS[sessionStorage.getItem("fr_user")])entrar(sessionStorage.getItem("fr_user"));
