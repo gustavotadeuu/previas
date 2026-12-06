@@ -397,6 +397,8 @@ function carregarExemplos(){
 function limparExemplos(){["fr_fila","fr_alertas","fr_anuncios","fr_visitas"].forEach(k=>DB.set(k,DB.get(k).filter(x=>!String(x.id).startsWith("ex"))));toast("Exemplos removidos.");render()}
 document.getElementById("exCarregar").onclick=carregarExemplos;
 document.getElementById("exLimpar").onclick=limparExemplos;
+/* quem já tinha exemplos antes das visitas existirem recebe as visitas de exemplo automaticamente */
+{const temEx=k=>DB.get(k).some(x=>String(x.id).startsWith("ex"));if(temEx("fr_fila")&&!temEx("fr_visitas"))carregarExemplos();}
 if(sessionStorage.getItem("fr_user")&&USERS[sessionStorage.getItem("fr_user")])entrar(sessionStorage.getItem("fr_user"));
 setInterval(()=>{if($("#app").style.display==="block"&&(aba==="fila")&&!document.querySelector("input:focus,select:focus"))render()},60000);
 window.addEventListener("storage",()=>{if($("#app").style.display==="block"&&aba!=="novo")render()});
