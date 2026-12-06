@@ -562,6 +562,7 @@ h3{letter-spacing:-.005em}
     <div class="filtros">
       <div class="abas" id="abas"></div>
       <label class="ordem"><select id="ordem" aria-label="Ordenar">
+        <option value="cod">Código (01, 02, 03…)</option>
         <option value="dest">Destaques</option>
         <option value="menor">Menor preço</option>
         <option value="maior">Maior preço</option>
@@ -916,7 +917,7 @@ $("#lotes").innerHTML=IMOVEIS.filter(i=>i.tipo==="Loteamento").map(i=>`<div clas
   <a class="btn btn-zap" href="${zapLink(msgImovel(i)+" Pode me mandar a tabela e as condições?")}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Pedir tabela e condições</a></div></div>`).join("");
 
 /* lista */
-const estado={tipo:"",filtro:"",q:"",ordem:"dest"};
+const estado={tipo:"",filtro:"",q:"",ordem:"cod"};
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 var abas=function(){ $("#abas").innerHTML=[["","Todos"],...tipos.map(t=>[t,plural(t)])].map(([v,l])=>`<button class="aba${estado.tipo===v&&!estado.filtro?" on":""}" data-v="${v}">${l}</button>`).join("") }
 function card(i){
@@ -941,7 +942,8 @@ var lista=function(){
     return true});
   if(estado.ordem==="menor")r.sort((a,b)=>(a.preco??9e12)-(b.preco??9e12));
   else if(estado.ordem==="maior")r.sort((a,b)=>(b.preco??-1)-(a.preco??-1));
-  else r.sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0));
+  else if(estado.ordem==="dest")r.sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0));
+  else r.sort((a,b)=>(parseInt(a.cod)||0)-(parseInt(b.cod)||0));
   $("#contagem").textContent=r.length+(r.length===1?" imóvel encontrado":" imóveis encontrados");
   $("#grade").innerHTML=r.length?r.map(card).join(""):`<div class="nada"><b>Nenhum imóvel com essa busca.</b><p>O corretor pode ter opções que ainda não estão no site.</p><a class="btn btn-zap" href="${zapLink("Olá! Procurei no site e não achei: "+(estado.q||"um imóvel")+". Vocês têm algo assim?")}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Perguntar no WhatsApp</a></div>`;
   abas();
