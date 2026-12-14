@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://previas-sites-one.vercel.app/haroldos/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Haroldo's Pizza", "url": "https://previas-sites-one.vercel.app/haroldos/", "image": "https://previas-sites-one.vercel.app/haroldos/img/pizza-mesa.webp", "telephone": "+553537219238", "address": {"@type": "PostalAddress", "streetAddress": "R. João de Almeida Prata, 585 – Jardim São Paulo", "addressLocality": "Poços de Caldas", "addressRegion": "MG", "addressCountry": "BR"}, "openingHours": ["Su,Tu,We,Th,Fr,Sa 18:00-23:00"], "sameAs": ["https://instagram.com/haroldospizza"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.5", "reviewCount": 622}}</script>
-<link rel="icon" href="img/logo.webp">
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -458,7 +458,21 @@ a.add{text-decoration:none}
 .hero-logo{border-radius:50%}
 </style>
 <style>[hidden]{display:none!important}body{margin:0}</style>
-</head>
+<style>
+#heroLogo{display:none!important}
+.hero-media.lr{display:grid;place-items:center}
+.logo-card{position:relative;width:min(620px,100%,74vh);aspect-ratio:1;border-radius:28px;background:#000;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);animation:lr-in 1.6s cubic-bezier(.2,.7,.2,1) both .2s}
+.logo-card img{width:94%;height:94%;object-fit:contain;animation:lr-img 1.6s cubic-bezier(.2,.7,.2,1) both .2s}
+.logo-card::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-100%);animation:lr-shine 1.4s ease-out 1.5s both}
+@keyframes lr-in{from{opacity:0;transform:translateY(24px) scale(.9) rotate(-4deg);filter:blur(16px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lr-img{from{filter:blur(10px);opacity:.3}to{filter:none;opacity:1}}
+@keyframes lr-shine{to{transform:translateX(100%)}}
+@media (min-width:821px){#inicio .wrap{grid-template-columns:.9fr 1.1fr!important;align-items:center}}@media (max-width:820px){.hero-media.lr{order:-1;margin-bottom:1rem}.logo-card{width:min(92vw,420px)}}
+@media (prefers-reduced-motion:reduce){.logo-card,.logo-card img{animation:none}.logo-card::after{display:none}}
+#inicio h1{font-size:clamp(2.2rem,4.6vw,4.4rem)!important;line-height:.95;overflow-wrap:normal;word-break:keep-all;hyphens:none}\n.cbox .hours{font-size:.82rem;gap:.15rem}.cbox .hours div{padding:.25rem 0}.cbox .status{font-size:.8rem}.cbox > p{font-size:.9rem}
+</style><style>:root{--bg:#2a0d0d!important;--surface:#370f0f!important;--line:#531214!important;--line-soft:#421011!important}body{background:var(--bg)!important}#inicio{background:radial-gradient(90% 80% at 75% 40%,#73161a 0%,#401011 45%,var(--bg) 100%)!important}header,.topbar,nav.top{background:#310e0e!important}footer{background:#220c0c!important}.sec:nth-of-type(even){background:var(--surface)}</style><style>:root{--gold:#c8202a!important;--gold-hi:#e8424a!important;--gold-deep:#8a1218!important;--on-gold:#fff!important}</style>
+<style>.logo-card img{width:100%!important;height:100%!important}</style>
+<style>#destaques{display:none!important}</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -507,11 +521,7 @@ a.add{text-decoration:none}
         <a class="chip" id="chipNota" target="_blank" rel="noopener" style="text-decoration:none" hidden><svg><use href="#i-star"/></svg><span></span></a>
       </div>
     </div>
-    <div class="hero-media" aria-hidden="true" id="heroMedia">
-      <div class="reel b quadrado"><img id="f2" alt=""></div>
-      <div class="reel a quadrado"><img id="f1" alt=""><span class="reel-tag band" id="reelTag"></span></div>
-      <div class="stamp" id="stamp" hidden></div>
-    </div>
+    <div class="hero-media lr" id="heroMedia"><div class="logo-card"><img src="img/logo.png" alt="Logotipo Haroldo's Pizza"></div><div class="stamp" id="stamp" hidden style="display:none"></div><img id="f1" alt="" hidden><img id="f2" alt="" hidden><span id="reelTag" hidden></span></div>
   </div>
 </section>
 
@@ -586,11 +596,10 @@ a.add{text-decoration:none}
   </div>
 </section>
 
-<section class="sec contact" id="contato" aria-labelledby="hContato">
+<section class="sec contact" id="contato" hidden aria-labelledby="hContato">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Fale com a gente</span><h2 id="hContato">Contato e localização</h2></div>
+    <div class="sec-head"><span class="eyebrow">Fale com a gente</span><h2 id="hContato">Contato e horários</h2></div>
     <div class="contact-grid" id="contactGrid"></div>
-    <iframe id="mapa" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0;border-radius:var(--r);margin-top:1rem;filter:grayscale(.3)"></iframe>
   </div>
 </section>
 </main>
@@ -625,8 +634,8 @@ window.SITE = {
   "nome": "Haroldo's Pizza",
   "slug": "haroldos",
   "prefixo": "HP",
-  "logo": "img/logo.webp",
-  "logoHero": "img/logo.webp",
+  "logo": "img/logo.png",
+  "logoHero": "img/logo.png",
   "whatsapp": "553537219238",
   "whatsappExibicao": "(35) 3721-9238",
   "taxaEntrega": null,
@@ -764,7 +773,7 @@ window.SITE = {
   },
   {
    "id": "classicas",
-   "capa": "img/logo.webp",
+   "capa": "img/logo.png",
    "nome": "Clássicas",
    "descricao": ""
   }
@@ -1011,7 +1020,7 @@ $('#footLogo').innerHTML = `<a class="logo" href="#inicio" aria-label="${esc(C.n
 $('#footTag').textContent = C.rodapeFrase || '';
 $('#year').textContent = '© ' + new Date().getFullYear();
 $('#legal').textContent = `${C.nome}. Pedidos confirmados pelo WhatsApp da loja. Preços sujeitos a alteração. Prévia de site criada para apresentação.`;
-const navItens = [['#inicio', 'Início'], ...(D.vitrine && D.vitrine.length ? [['#vitrine', C.vitrineInfo?.nav || 'Lanches']] : []), ['#cardapio', 'Cardápio'], ...(D.galeria && D.galeria.length ? [['#fotos', 'Fotos']] : []), ['#sobre', 'Sobre'], ['#contato', 'Contato']];
+const navItens = [['#inicio', 'Início'], ...(D.vitrine && D.vitrine.length ? [['#vitrine', C.vitrineInfo?.nav || 'Lanches']] : []), ['#cardapio', 'Cardápio'], ...(D.galeria && D.galeria.length ? [['#fotos', 'Fotos']] : []), ['#sobre', 'Sobre']];
 $('#nav').innerHTML = navItens.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 
 /* ---------- banner ---------- */
@@ -1158,12 +1167,10 @@ const boxes = [];
 boxes.push(`<div class="cbox"><span class="ic">${icon('wa')}</span><h3>WhatsApp</h3><p>Pedidos e dúvidas</p><span class="big tnum">${esc(C.whatsappExibicao)}</span>
   <p class="tnum">${icon('moto')} Entrega: <b style="color:var(--gold)">${temTaxa ? brl(cents(C.taxaEntrega)) : 'taxa a confirmar'}</b>${C.permitirRetirada ? ' · retirada no local' : ''}</p>
   <div class="row"><a class="mini" href="${waLink(`Olá, ${C.nome}!`)}" target="_blank" rel="noopener">Abrir conversa</a><a class="mini" href="tel:+${C.whatsapp}">Ligar</a><button class="mini" data-copy="${esc(C.whatsappExibicao)}">Copiar número</button></div></div>`);
-boxes.push(`<div class="cbox"><span class="ic">${icon('pin')}</span><h3>Endereço</h3><p>${esc(C.endereco)}${C.cidade ? ' — ' + esc(C.cidade) : ''}</p><div class="row"><a class="mini" target="_blank" rel="noopener" href="${mapaLink}">Ver no mapa</a></div></div>`);
 const st = statusAgora();
 if (C.horarios && C.horarios.length) boxes.push(`<div class="cbox"><span class="ic">${icon('clock')}</span><h3>Horários</h3>${C.funcionamento ? `<p>${esc(C.funcionamento)}</p>` : ''}${st ? `<span class="status ${st.aberto ? 'on' : 'off'}"><i></i><span>${esc(st.texto)}</span></span>` : ''}<div class="hours tnum">${C.horarios.map(h => `<div class="${st && h.dias.includes(st.diaTurno) ? 'today' : ''}"><span>${esc(h.rotulo)}</span><span>${hm(h.abre)} às ${hm(h.fecha)}</span></div>`).join('')}</div></div>`);
 if (C.instagram) boxes.push(`<div class="cbox"><span class="ic">${icon('ig')}</span><h3>Instagram</h3><p>Novidades e fotos</p><span class="big sm">${esc(C.instagramUsuario)}</span><div class="row"><a class="mini" href="${esc(C.instagram)}" target="_blank" rel="noopener">Abrir Instagram</a></div></div>`);
 $('#contactGrid').innerHTML = boxes.join('');
-$('#mapa').src = 'https://www.google.com/maps?q=' + encodeURIComponent(C.mapaBusca) + '&output=embed';
 $('#footContact').innerHTML = `<li><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp ${esc(C.whatsappExibicao)}</a></li>`
   + `<li><a href="${mapaLink}" target="_blank" rel="noopener">${esc(C.endereco)}${C.cidade ? ' — ' + esc(C.cidade) : ''}</a></li>`
   + (C.instagram ? `<li><a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram ${esc(C.instagramUsuario || '')}</a></li>` : '')

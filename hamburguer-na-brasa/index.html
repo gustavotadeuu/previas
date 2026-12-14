@@ -467,7 +467,7 @@ details.cat[open]>summary{border-bottom:1px solid var(--line-soft)}
 #inicio h1{font-size:clamp(2.2rem,4.6vw,4.4rem)!important;line-height:.95;overflow-wrap:normal;word-break:keep-all;hyphens:none}
 .cbox .hours{font-size:.82rem;gap:.15rem}.cbox .hours div{padding:.25rem 0}.cbox .status{font-size:.8rem}.cbox > p{font-size:.9rem}
 </style><style>:root{--bg:#23201e!important;--surface:#33302e!important;--line:#55534f!important;--line-soft:#403e3b!important}body{background:var(--bg)!important}#inicio{background:radial-gradient(90% 80% at 75% 40%,#8a8783 0%,#4c4a46 45%,var(--bg) 100%)!important}header,.topbar,nav.top{background:#2c2a27!important}footer{background:#191715!important}.sec:nth-of-type(even){background:var(--surface)}</style><style>:root{--gold:#f2efe8!important;--gold-hi:#ffffff!important;--gold-deep:#bdb8ad!important;--on-gold:#111!important}</style>
-</head>
+<style>#destaques{display:none!important}</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -584,11 +584,10 @@ details.cat[open]>summary{border-bottom:1px solid var(--line-soft)}
   </div>
 </section>
 
-<section class="sec contact" id="contato" aria-labelledby="hContato">
+<section class="sec contact" id="contato" hidden aria-labelledby="hContato">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Fale com a gente</span><h2 id="hContato">Contato e localização</h2></div>
+    <div class="sec-head"><span class="eyebrow">Fale com a gente</span><h2 id="hContato">Contato e horários</h2></div>
     <div class="contact-grid" id="contactGrid"></div>
-    <iframe id="mapa" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0;border-radius:var(--r);margin-top:1rem;filter:grayscale(.3)"></iframe>
   </div>
 </section>
 </main>
@@ -796,7 +795,7 @@ $('#footLogo').innerHTML = `<a class="logo" href="#inicio" aria-label="${esc(C.n
 $('#footTag').textContent = C.rodapeFrase || '';
 $('#year').textContent = '© ' + new Date().getFullYear();
 $('#legal').textContent = `${C.nome}. Pedidos confirmados pelo WhatsApp da loja. Preços sujeitos a alteração. Prévia de site criada para apresentação.`;
-const navItens = [['#inicio', 'Início'], ['#cardapio', 'Cardápio'], ...(D.galeria && D.galeria.length ? [['#fotos', 'Fotos']] : []), ['#sobre', 'Sobre'], ['#contato', 'Contato']];
+const navItens = [['#inicio', 'Início'], ['#cardapio', 'Cardápio'], ...(D.galeria && D.galeria.length ? [['#fotos', 'Fotos']] : []), ['#sobre', 'Sobre']];
 $('#nav').innerHTML = navItens.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 
 /* ---------- banner ---------- */
@@ -927,12 +926,10 @@ const boxes = [];
 boxes.push(`<div class="cbox"><span class="ic">${icon('wa')}</span><h3>WhatsApp</h3><p>Pedidos e dúvidas</p><span class="big tnum">${esc(C.whatsappExibicao)}</span>
   <p class="tnum">${icon('moto')} Entrega: <b style="color:var(--gold)">${temTaxa ? brl(cents(C.taxaEntrega)) : 'taxa a confirmar'}</b>${C.permitirRetirada ? ' · retirada no local' : ''}</p>
   <div class="row"><a class="mini" href="${waLink(`Olá, ${C.nome}!`)}" target="_blank" rel="noopener">Abrir conversa</a><a class="mini" href="tel:+${C.whatsapp}">Ligar</a><button class="mini" data-copy="${esc(C.whatsappExibicao)}">Copiar número</button></div></div>`);
-boxes.push(`<div class="cbox"><span class="ic">${icon('pin')}</span><h3>Endereço</h3><p>${esc(C.endereco)}${C.cidade ? ' — ' + esc(C.cidade) : ''}</p><div class="row"><a class="mini" target="_blank" rel="noopener" href="${mapaLink}">Ver no mapa</a></div></div>`);
 const st = statusAgora();
 if (C.horarios && C.horarios.length) boxes.push(`<div class="cbox"><span class="ic">${icon('clock')}</span><h3>Horários</h3>${C.funcionamento ? `<p>${esc(C.funcionamento)}</p>` : ''}${st ? `<span class="status ${st.aberto ? 'on' : 'off'}"><i></i><span>${esc(st.texto)}</span></span>` : ''}<div class="hours tnum">${C.horarios.map(h => `<div class="${st && h.dias.includes(st.diaTurno) ? 'today' : ''}"><span>${esc(h.rotulo)}</span><span>${hm(h.abre)} às ${hm(h.fecha)}</span></div>`).join('')}</div></div>`);
 if (C.instagram) boxes.push(`<div class="cbox"><span class="ic">${icon('ig')}</span><h3>Instagram</h3><p>Novidades e fotos</p><span class="big sm">${esc(C.instagramUsuario)}</span><div class="row"><a class="mini" href="${esc(C.instagram)}" target="_blank" rel="noopener">Abrir Instagram</a></div></div>`);
 $('#contactGrid').innerHTML = boxes.join('');
-$('#mapa').src = 'https://www.google.com/maps?q=' + encodeURIComponent(C.mapaBusca) + '&output=embed';
 $('#footContact').innerHTML = `<li><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp ${esc(C.whatsappExibicao)}</a></li>`
   + `<li><a href="${mapaLink}" target="_blank" rel="noopener">${esc(C.endereco)}${C.cidade ? ' — ' + esc(C.cidade) : ''}</a></li>`
   + (C.instagram ? `<li><a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram ${esc(C.instagramUsuario || '')}</a></li>` : '')
