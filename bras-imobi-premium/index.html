@@ -39,7 +39,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
 .on-dark .eyebrow{color:var(--gold-l)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.04}
-h2{font-size:clamp(38px,5vw,64px)}
+h2{font-size:clamp(34px,4.2vw,54px)}
 h2 em,h1 em{font-style:italic;color:var(--gold)}
 .lead{font-size:18px;color:var(--muted);max-width:52ch}
 .on-dark .lead{color:rgba(247,244,238,.72)}
@@ -86,7 +86,7 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroImg 1.8s var(--ease) forwards}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,28,56,.55),rgba(14,28,56,0) 40%)}
 @keyframes heroImg{to{transform:scale(1)}}
-.logo-card{position:absolute;left:calc(56% - 110px);bottom:64px;width:220px;aspect-ratio:1;z-index:3;border:1px solid var(--line-d);background:var(--navy);padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.logo-card{position:absolute;right:clamp(24px,4vw,64px);bottom:56px;width:190px;aspect-ratio:1;z-index:3;border:1px solid var(--line-d);background:var(--navy);padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
 .logo-card img{width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(.6);transform:scale(1.08);opacity:.4;animation:logoIn 1.6s .5s var(--ease) forwards}
 .logo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,190,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 1.3s 1.9s ease-out forwards}
 @keyframes logoIn{to{filter:none;transform:none;opacity:1}}
@@ -107,8 +107,8 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .busca .btn{min-height:56px}
 
 /* sections */
-section{padding:clamp(88px,11vw,150px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+section{padding:clamp(64px,8vw,112px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
 .sec-head h2{margin-top:18px}
 .bg-paper{background:var(--paper)}
 .bg-sand{background:var(--sand)}
@@ -159,20 +159,14 @@ section{padding:clamp(88px,11vw,150px) 0}
 .vazio{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--muted)}
 
 /* lançamento */
-.lanc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.lanc h2{margin:18px 0 22px}
-.amen{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-d)}
-.amen li{list-style:none;padding:18px 0;border-bottom:1px solid var(--line-d);font-family:var(--serif);font-size:24px}
-.amen li:nth-child(odd){padding-right:20px}
+#lancamento{padding:clamp(52px,6vw,80px) 0}
+.lanc{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.lanc h2{font-size:clamp(32px,3.4vw,44px);margin:14px 0 14px}
+.lanc .lead{max-width:46ch}
+.amen-t{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);margin-bottom:14px}
+.amen{display:flex;flex-wrap:wrap;gap:10px}
+.amen li{list-style:none;padding:9px 16px;border:1px solid var(--line-d);font-size:14px;letter-spacing:.03em;color:rgba(247,244,238,.88)}
 
-/* negociados */
-.neg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px)}
-.neg h2{margin:18px 0 22px}
-.neg-list{list-style:none;border-top:1px solid var(--line)}
-.neg-list li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.neg-list .st{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
-.neg-list b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--navy)}
-.neg-list span{display:block;font-size:14px;color:var(--muted)}
 
 /* avaliações */
 .aval{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,6vw,96px)}
@@ -230,7 +224,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .dl div{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
 .dl dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
 .dl dd{font-size:17px}
-.mapa{min-height:440px;background:var(--sand);position:relative}
+.mapa{min-height:360px;background:var(--sand);position:relative}
 .mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
 
 footer{background:var(--navy);color:rgba(247,244,238,.7);padding:64px 0 120px;font-size:14px}
@@ -288,7 +282,7 @@ footer a:hover{color:var(--gold-l)}
   .hero-img::after{background:linear-gradient(0deg,var(--navy),rgba(14,28,56,0) 45%)}
   .hero-txt{padding:0 var(--pad) 48px;margin-top:-70px;position:relative;z-index:2}
   .logo-card{left:auto;right:var(--pad);top:104px;bottom:auto;width:118px;padding:6px}
-  .dest,.lanc,.neg,.aval,.quem,.anun,.faq,.cont,.m-body{grid-template-columns:1fr}
+  .dest,.lanc,.aval,.quem,.anun,.faq,.cont,.m-body{grid-template-columns:1fr}
   .quem-foto{max-width:420px}
   .top .btn{display:none}
 }
@@ -309,11 +303,9 @@ footer a:hover{color:var(--gold-l)}
   .form{grid-template-columns:1fr}
   .form .btn{width:100%}
   .acoes .btn{flex:1 1 100%}
-  .amen{grid-template-columns:1fr}
   .dl div{grid-template-columns:1fr;gap:4px}
   .barra{display:grid}
-  .sec-head{margin-bottom:44px}
-  .neg-list li{grid-template-columns:1fr;gap:4px}
+  .sec-head{margin-bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -328,7 +320,6 @@ footer a:hover{color:var(--gold-l)}
     <a class="brand" href="#inicio" aria-label="BRAS Imobi, início"><b>BRAS</b><span>IMOBI</span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#imoveis">Imóveis</a>
-      <a href="#negociados">Negociados</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#anunciar">Anunciar</a>
       <a href="#contato">Contato</a>
@@ -341,7 +332,6 @@ footer a:hover{color:var(--gold-l)}
 <div class="menu" id="menu" role="dialog" aria-label="Menu">
   <button class="fechar" data-fecha-menu>Fechar</button>
   <a href="#imoveis">Imóveis</a>
-  <a href="#negociados">Negociados</a>
   <a href="#avaliacoes">Avaliações</a>
   <a href="#anunciar">Anunciar</a>
   <a href="#duvidas">Dúvidas</a>
@@ -410,33 +400,19 @@ footer a:hover{color:var(--gold-l)}
       <p class="eyebrow">Lançamento</p>
       <h2>Torre C <em>Clube Moradas</em></h2>
       <p class="lead">Antecipe-se ao lançamento e conheça as condições comerciais com a BRAS Imobi antes da abertura das vendas.</p>
-      <div class="acoes" style="margin-top:34px">
+    </div>
+    <div>
+      <p class="amen-t">Lazer do condomínio</p>
+      <ul class="amen" aria-label="Lazer do condomínio">
+        <li>Piscina</li><li>Academia</li><li>Espaço gourmet</li><li>Playground</li><li>Quadra</li><li>Salão de festas</li>
+      </ul>
+      <div class="acoes" style="margin-top:26px">
         <a class="btn btn-gold" id="zapLanc" href="#contato">Conhecer as condições</a>
       </div>
     </div>
-    <ul class="amen" aria-label="Lazer do condomínio">
-      <li>Piscina</li><li>Academia</li><li>Espaço gourmet</li><li>Playground</li><li>Quadra</li><li>Salão de festas</li>
-    </ul>
   </div>
 </section>
 
-<section class="bg-paper" id="negociados">
-  <div class="wrap neg">
-    <div>
-      <p class="eyebrow">Resultados</p>
-      <h2>Negócios <em>concluídos</em></h2>
-      <p class="lead">Alguns dos imóveis que a BRAS Imobi já vendeu e alugou em Jequié.</p>
-    </div>
-    <ul class="neg-list">
-      <li><span class="st">Vendida</span><div><b>Casa no Centro</b><span>Dezembro de 2026</span></div></li>
-      <li><span class="st">Vendido</span><div><b>Apartamento na Av. Lomanto Júnior</b><span>Joaquim Romão</span></div></li>
-      <li><span class="st">Alugada</span><div><b>Casa de alto padrão</b><span>Residencial Pindorama</span></div></li>
-      <li><span class="st">Alugada</span><div><b>Casa mobiliada</b><span>Delta Ville</span></div></li>
-      <li><span class="st">Alugado</span><div><b>Apartamento</b><span>São Judas</span></div></li>
-      <li><span class="st">Alugado</span><div><b>Imóvel no Condomínio Residencial Sun Ville</b><span>Sun Ville</span></div></li>
-    </ul>
-  </div>
-</section>
 
 <section id="avaliacoes">
   <div class="wrap aval">
@@ -637,8 +613,8 @@ async function compartilhar(i){
 }
 
 /* header */
-const top=$("#top");
-const onScroll=()=>top.classList.toggle("solid",scrollY>40);
+const topo=$("#top");
+const onScroll=()=>topo.classList.toggle("solid",scrollY>40);
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 const menu=$("#menu"), mb=$(".menu-btn");
 const abreMenu=on=>{menu.classList.toggle("on",on);mb.setAttribute("aria-expanded",on);mb.setAttribute("aria-label",on?"Fechar menu":"Abrir menu");document.body.style.overflow=on?"hidden":""};
