@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRAS Imobi · Imobiliária em Jequié, Bahia</title>
+<meta name="description" content="Imóveis selecionados para comprar e alugar em Jequié-BA. BRAS Imobi, CRECI PJ 3361. Nota 5,0 no Google.">
+<meta property="og:title" content="BRAS Imobi · Imobiliária em Jequié, Bahia">
+<meta property="og:description" content="Imóveis selecionados para comprar e alugar em Jequié-BA.">
+<meta property="og:image" content="img/redville-varanda.webp">
+<meta name="theme-color" content="#0E1C38">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1C38; --navy-2:#15284C; --navy-3:#1E3561;
+  --gold:#B8955B; --gold-l:#D8BE8E; --gold-d:#8F6F3C;
+  --ivory:#F7F4EE; --sand:#EFEAE0; --paper:#FFFFFF;
+  --ink:#121826; --muted:#5F6573; --line:#E3DCCD; --line-d:rgba(216,190,142,.22);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px; --pad:clamp(20px,4.5vw,56px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--navy);padding:10px 16px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* type */
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-d);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.on-dark .eyebrow{color:var(--gold-l)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.04}
+h2{font-size:clamp(38px,5vw,64px)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:18px;color:var(--muted);max-width:52ch}
+.on-dark .lead{color:rgba(247,244,238,.72)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:1px solid transparent;font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-navy{background:var(--navy);color:var(--ivory)}
+.btn-navy:hover{background:var(--navy-3)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.on-dark .btn-line:hover{background:var(--ivory);color:var(--navy);border-color:var(--ivory)}
+.btn svg{width:18px;height:18px}
+.link{position:relative;font-weight:600;font-size:14px;letter-spacing:.04em;padding-bottom:4px}
+.link::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .35s var(--ease)}
+.link:hover::after{transform:scaleX(1)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,color .35s;color:var(--ivory)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.top.solid{background:rgba(247,244,238,.97);color:var(--navy);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:.34em}
+.brand span{font-size:10px;letter-spacing:.42em;margin-top:6px;color:var(--gold-l)}
+.top.solid .brand span{color:var(--gold-d)}
+.nav{display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav a{opacity:.86;transition:opacity .2s}
+.nav a:hover{opacity:1}
+.top .btn{min-height:44px;padding:0 20px}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid currentColor;background:none;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:1px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.12fr .88fr;background:var(--navy);color:var(--ivory);position:relative;overflow:hidden}
+.hero-txt{display:flex;flex-direction:column;justify-content:flex-end;padding:140px var(--pad) 64px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+.hero h1{font-size:clamp(46px,6.4vw,92px);margin:26px 0 24px;max-width:12ch}
+.hero .lead{margin-bottom:38px}
+.hero-fact{display:flex;gap:34px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line-d);font-size:13px;color:rgba(247,244,238,.7);flex-wrap:wrap}
+.hero-fact b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ivory);line-height:1.1}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroImg 1.8s var(--ease) forwards}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,28,56,.55),rgba(14,28,56,0) 40%)}
+@keyframes heroImg{to{transform:scale(1)}}
+.logo-card{position:absolute;left:calc(56% - 110px);bottom:64px;width:220px;aspect-ratio:1;z-index:3;border:1px solid var(--line-d);background:var(--navy);padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.logo-card img{width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(.6);transform:scale(1.08);opacity:.4;animation:logoIn 1.6s .5s var(--ease) forwards}
+.logo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,190,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 1.3s 1.9s ease-out forwards}
+@keyframes logoIn{to{filter:none;transform:none;opacity:1}}
+@keyframes shine{to{transform:translateX(120%)}}
+.enter{opacity:0;transform:translateY(18px);animation:up .9s var(--ease) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* search */
+.busca{display:grid;grid-template-columns:auto 1fr auto;background:var(--ivory);color:var(--ink);max-width:620px}
+.seg{display:flex;border-right:1px solid var(--line)}
+.seg button{border:0;background:none;padding:0 18px;min-height:56px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;position:relative}
+.seg button[aria-pressed="true"]{color:var(--navy)}
+.seg button[aria-pressed="true"]::after{content:"";position:absolute;left:18px;right:18px;bottom:12px;height:2px;background:var(--gold)}
+.busca input{border:0;background:none;padding:0 18px;min-height:56px;min-width:0}
+.busca input:focus{outline:none}
+.busca:focus-within{box-shadow:0 0 0 2px var(--gold)}
+.busca .btn{min-height:56px}
+
+/* sections */
+section{padding:clamp(88px,11vw,150px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{margin-top:18px}
+.bg-paper{background:var(--paper)}
+.bg-sand{background:var(--sand)}
+.bg-navy{background:var(--navy);color:var(--ivory)}
+
+/* destaque */
+.dest{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:center}
+.dest-fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1.18}
+.dest-fotos button{border:0;padding:0;overflow:hidden;cursor:pointer;background:var(--sand)}
+.dest-fotos button:first-child{grid-row:span 2}
+.dest-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.dest-fotos button:hover img{transform:scale(1.03)}
+.dest h2{font-size:clamp(36px,4.2vw,56px);margin:18px 0 14px}
+.preco{font-family:var(--serif);font-size:40px;color:var(--navy);line-height:1.1}
+.preco small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.preco s{font-size:22px;color:var(--muted);margin-right:8px}
+.specs{list-style:none;margin:26px 0 34px;border-top:1px solid var(--line)}
+.specs li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;font-size:15px}
+.specs li::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg) translateY(-2px);flex:none}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* portfolio */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--paper);min-height:44px;padding:0 18px;font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.filtros select,.filtros input{border:1px solid var(--line);background:var(--paper);min-height:44px;padding:0 14px;font-size:14px}
+.filtros input{width:210px}
+.count{font-size:13px;color:var(--muted);margin:-28px 0 28px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
+.card{display:flex;flex-direction:column;cursor:pointer;background:none;border:0;text-align:left;transition:transform .35s var(--ease)}
+.card:hover{transform:translateY(-2px)}
+.card .ft{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.card .ft img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .ft img{transform:scale(1.03)}
+.tag{position:absolute;left:14px;top:14px;background:var(--ivory);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px}
+.tag.alug{background:var(--navy);color:var(--gold-l)}
+.card .info{padding:20px 2px 0}
+.card .loc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:27px;margin:8px 0 10px;color:var(--navy)}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;gap:10px}
+.card .pr b{font-family:var(--serif);font-size:24px;font-weight:600}
+.card .pr span{font-size:13px;color:var(--muted)}
+.ft-type{display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:var(--navy);color:var(--ivory)}
+.ft-type .big{font-family:var(--serif);font-size:96px;line-height:.9;color:var(--gold-l)}
+.ft-type .big small{font-size:34px;margin-left:4px}
+.ft-type p{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,244,238,.7)}
+.vazio{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--muted)}
+
+/* lançamento */
+.lanc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.lanc h2{margin:18px 0 22px}
+.amen{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-d)}
+.amen li{list-style:none;padding:18px 0;border-bottom:1px solid var(--line-d);font-family:var(--serif);font-size:24px}
+.amen li:nth-child(odd){padding-right:20px}
+
+/* negociados */
+.neg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px)}
+.neg h2{margin:18px 0 22px}
+.neg-list{list-style:none;border-top:1px solid var(--line)}
+.neg-list li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.neg-list .st{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+.neg-list b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--navy)}
+.neg-list span{display:block;font-size:14px;color:var(--muted)}
+
+/* avaliações */
+.aval{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,6vw,96px)}
+.nota{font-family:var(--serif);font-size:clamp(120px,15vw,200px);line-height:.85;color:var(--navy)}
+.nota-s{margin:18px 0 6px;font-size:22px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.quotes figure{padding:30px 30px 30px 0;border-bottom:1px solid var(--line)}
+.quotes figure:nth-child(even){padding:30px 0 30px 30px;border-left:1px solid var(--line)}
+.quotes blockquote{font-family:var(--serif);font-size:23px;line-height:1.32;font-style:italic;color:var(--ink)}
+.quotes figcaption{margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* quem */
+.quem{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
+.quem-foto{aspect-ratio:4/5;overflow:hidden;position:relative}
+.quem-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.quem h2{margin:18px 0 24px}
+.fatos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.fatos li{padding:22px 18px 0 0}
+.fatos b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--navy);line-height:1.1;margin-bottom:6px}
+.fatos span{font-size:14px;color:var(--muted)}
+
+/* anunciar */
+.anun{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px)}
+.anun h2{margin:18px 0 22px}
+.passos{list-style:none;margin-top:36px;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:20px;padding:18px 0;border-top:1px solid var(--line-d);color:rgba(247,244,238,.82)}
+.passos li::before{content:"0" counter(p);font-family:var(--serif);font-size:26px;color:var(--gold-l);line-height:1}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,238,.7);font-weight:600}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid rgba(247,244,238,.3);padding:12px 0;min-height:48px;color:var(--ivory);transition:border-color .2s;border-radius:0}
+.f select option{color:var(--ink)}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
+.f .erro{font-size:13px;color:#F0B9A4;min-height:0}
+.form .btn{justify-self:start}
+
+/* dúvidas */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px)}
+.faq h2{margin-top:18px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-family:var(--serif);font-size:26px;color:var(--navy);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:20px;font-family:var(--sans);font-weight:300;font-size:28px;color:var(--gold-d);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .resp{padding:0 0 26px;color:var(--muted);max-width:62ch}
+.faq .resp ul{margin:10px 0 0 18px}
+
+/* contato */
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.cont h2{margin:18px 0 32px}
+.dl{border-top:1px solid var(--line)}
+.dl div{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dl dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
+.dl dd{font-size:17px}
+.mapa{min-height:440px;background:var(--sand);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+
+footer{background:var(--navy);color:rgba(247,244,238,.7);padding:64px 0 120px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+footer .brand{color:var(--ivory)}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a:hover{color:var(--gold-l)}
+
+/* mobile bar */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:1fr 1fr;background:var(--navy);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -1px 0 var(--line-d)}
+.barra .btn{min-height:48px;padding:0 10px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:var(--ivory);display:none;overflow-y:auto}
+.modal.on{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.m-top{position:sticky;top:0;z-index:2;background:rgba(247,244,238,.97);border-bottom:1px solid var(--line)}
+.m-top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
+.m-top .brand{color:var(--navy)}
+.m-top .brand span{color:var(--gold-d)}
+.fechar{min-height:44px;padding:0 18px;border:1px solid var(--navy);background:none;cursor:pointer;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.fechar:hover{background:var(--navy);color:var(--ivory)}
+.m-body{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);padding:40px 0 120px}
+.galeria .principal{position:relative;aspect-ratio:4/5;max-height:78vh;width:100%;background:var(--sand);overflow:hidden}
+.galeria .principal img{width:100%;height:100%;object-fit:contain;background:var(--navy)}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:rgba(247,244,238,.92);color:var(--navy);cursor:pointer;font-size:22px}
+.seta:hover{background:var(--gold)}
+.seta.ant{left:12px}.seta.prox{right:12px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 72px;height:90px;border:2px solid transparent;padding:0;cursor:pointer;background:none;opacity:.6;transition:opacity .2s}
+.thumbs button[aria-current="true"]{border-color:var(--gold);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.m-info h2{font-size:clamp(34px,3.6vw,50px);margin:18px 0 14px;color:var(--navy)}
+.m-info .desc{color:var(--muted);margin:20px 0 0}
+.m-info .acoes{margin-top:30px;flex-direction:column;align-items:stretch}
+.m-info .acoes .btn{width:100%}
+.aviso{font-size:13px;color:var(--muted);margin-top:16px}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--navy);color:var(--ivory);padding:14px 22px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:90;border-left:3px solid var(--gold)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* menu mobile */
+.menu{position:fixed;inset:0;z-index:70;background:var(--navy);color:var(--ivory);display:none;flex-direction:column;padding:100px var(--pad) 40px}
+.menu.on{display:flex}
+.menu a{font-family:var(--serif);font-size:40px;padding:10px 0;border-bottom:1px solid var(--line-d)}
+.menu .fechar{position:absolute;top:20px;right:var(--pad);border-color:var(--ivory);color:var(--ivory)}
+
+@media (max-width:1080px){
+  .nav{display:none}.menu-btn{display:inline-flex}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .hero-img{order:-1;height:58svh}
+  .hero-img::after{background:linear-gradient(0deg,var(--navy),rgba(14,28,56,0) 45%)}
+  .hero-txt{padding:0 var(--pad) 48px;margin-top:-70px;position:relative;z-index:2}
+  .logo-card{left:auto;right:var(--pad);top:104px;bottom:auto;width:118px;padding:6px}
+  .dest,.lanc,.neg,.aval,.quem,.anun,.faq,.cont,.m-body{grid-template-columns:1fr}
+  .quem-foto{max-width:420px}
+  .top .btn{display:none}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .grid{grid-template-columns:1fr}
+  .busca{grid-template-columns:1fr}
+  .seg{border-right:0;border-bottom:1px solid var(--line)}
+  .seg button{flex:1}
+  .busca .btn{width:100%}
+  .hero-fact{gap:22px}
+  .filtros{width:100%}
+  .filtros input,.filtros select{flex:1 1 100%;width:100%}
+  .count{margin-top:-36px}
+  .quotes{grid-template-columns:1fr}
+  .quotes figure,.quotes figure:nth-child(even){padding:26px 0;border-left:0}
+  .fatos{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .form .btn{width:100%}
+  .acoes .btn{flex:1 1 100%}
+  .amen{grid-template-columns:1fr}
+  .dl div{grid-template-columns:1fr;gap:4px}
+  .barra{display:grid}
+  .sec-head{margin-bottom:44px}
+  .neg-list li{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="BRAS Imobi, início"><b>BRAS</b><span>IMOBI</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#imoveis">Imóveis</a>
+      <a href="#negociados">Negociados</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#anunciar">Anunciar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-gold js-zap" href="#contato">Falar no WhatsApp</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <button class="fechar" data-fecha-menu>Fechar</button>
+  <a href="#imoveis">Imóveis</a>
+  <a href="#negociados">Negociados</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#anunciar">Anunciar</a>
+  <a href="#duvidas">Dúvidas</a>
+  <a href="#contato">Contato</a>
+</div>
+
+<main id="conteudo">
+
+<section class="hero on-dark" id="inicio" style="padding:0">
+  <div class="hero-txt">
+    <p class="eyebrow enter">Imobiliária em Jequié · Bahia · CRECI PJ 3361</p>
+    <h1 class="enter d1">Imóveis que merecem <em>ser apresentados</em> com cuidado.</h1>
+    <p class="lead enter d2">Casas, terrenos e pontos comerciais em Jequié para comprar ou alugar, com atendimento próximo do primeiro contato até a chave.</p>
+    <form class="busca enter d3" id="buscaHero" role="search">
+      <div class="seg" role="group" aria-label="Operação">
+        <button type="button" data-op="venda" aria-pressed="true">Comprar</button>
+        <button type="button" data-op="aluguel" aria-pressed="false">Alugar</button>
+      </div>
+      <input type="search" id="qHero" placeholder="Bairro, condomínio ou tipo" aria-label="Buscar imóvel por bairro, condomínio ou tipo">
+      <button class="btn btn-navy" type="submit">Ver imóveis</button>
+    </form>
+    <div class="hero-fact enter d4">
+      <div><b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span> 13 avaliações no Google</div>
+      <div><b id="nImoveis">8</b>imóveis disponíveis</div>
+      <div><b>Centro</b>escritório em Jequié</div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="img/redville-varanda.webp" alt="Varanda de casa à venda no Red Ville, Jequié" fetchpriority="high">
+  </div>
+  <div class="logo-card" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+</section>
+
+<section class="bg-paper" id="destaque">
+  <div class="wrap dest">
+    <div class="dest-fotos" id="destFotos"></div>
+    <div id="destInfo"></div>
+  </div>
+</section>
+
+<section id="imoveis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Portfólio</p>
+        <h2>Imóveis <em>selecionados</em></h2>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar imóveis">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="venda" aria-pressed="false">Comprar</button>
+        <button class="chip" data-f="aluguel" aria-pressed="false">Alugar</button>
+        <select id="fTipo" aria-label="Tipo de imóvel">
+          <option value="">Todos os tipos</option>
+        </select>
+        <input type="search" id="fBusca" placeholder="Buscar por bairro" aria-label="Buscar por bairro ou nome">
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="bg-navy on-dark" id="lancamento">
+  <div class="wrap lanc">
+    <div>
+      <p class="eyebrow">Lançamento</p>
+      <h2>Torre C <em>Clube Moradas</em></h2>
+      <p class="lead">Antecipe-se ao lançamento e conheça as condições comerciais com a BRAS Imobi antes da abertura das vendas.</p>
+      <div class="acoes" style="margin-top:34px">
+        <a class="btn btn-gold" id="zapLanc" href="#contato">Conhecer as condições</a>
+      </div>
+    </div>
+    <ul class="amen" aria-label="Lazer do condomínio">
+      <li>Piscina</li><li>Academia</li><li>Espaço gourmet</li><li>Playground</li><li>Quadra</li><li>Salão de festas</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bg-paper" id="negociados">
+  <div class="wrap neg">
+    <div>
+      <p class="eyebrow">Resultados</p>
+      <h2>Negócios <em>concluídos</em></h2>
+      <p class="lead">Alguns dos imóveis que a BRAS Imobi já vendeu e alugou em Jequié.</p>
+    </div>
+    <ul class="neg-list">
+      <li><span class="st">Vendida</span><div><b>Casa no Centro</b><span>Dezembro de 2026</span></div></li>
+      <li><span class="st">Vendido</span><div><b>Apartamento na Av. Lomanto Júnior</b><span>Joaquim Romão</span></div></li>
+      <li><span class="st">Alugada</span><div><b>Casa de alto padrão</b><span>Residencial Pindorama</span></div></li>
+      <li><span class="st">Alugada</span><div><b>Casa mobiliada</b><span>Delta Ville</span></div></li>
+      <li><span class="st">Alugado</span><div><b>Apartamento</b><span>São Judas</span></div></li>
+      <li><span class="st">Alugado</span><div><b>Imóvel no Condomínio Residencial Sun Ville</b><span>Sun Ville</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="avaliacoes">
+  <div class="wrap aval">
+    <div>
+      <p class="eyebrow">Avaliações no Google</p>
+      <p class="nota" aria-label="Nota 5,0 de 5">5,0</p>
+      <p class="nota-s stars" aria-hidden="true">★★★★★</p>
+      <p class="lead">13 avaliações, todas com nota máxima.</p>
+      <p style="margin-top:26px"><a class="link" href="https://www.google.com/maps/search/?api=1&query=BRAS%20Imobi%20Jequi%C3%A9%20BA" target="_blank" rel="noopener">Ler todas no Google</a></p>
+    </div>
+    <div class="quotes">
+      <figure><blockquote>“Atendimento ótimo, atenciosa, ágil, respondia sempre rápido.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+      <figure><blockquote>“Corretora maravilhosa e atenciosa, providenciou tudo com muita agilidade e rapidez.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+      <figure><blockquote>“Experiência incrível, melhores propostas e ótimas opções para moradia.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+      <figure><blockquote>“Excelente atendimento, me ajudou a encontrar minha primeira casa.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bg-sand" id="quem">
+  <div class="wrap quem">
+    <div class="quem-foto"><img src="img/bruna.webp" alt="Bruna Rocha, corretora da BRAS Imobi" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Quem atende</p>
+      <h2>Bruna Rocha, <em>à frente da BRAS</em></h2>
+      <p class="lead">Formada em Administração e com trajetória no setor bancário, Bruna atua há cerca de seis anos no mercado imobiliário. A BRAS Imobi nasceu para oferecer um atendimento estratégico e personalizado em Jequié.</p>
+      <ul class="fatos">
+        <li><b>6 anos</b><span>no mercado imobiliário</span></li>
+        <li><b>PJ 3361</b><span>CRECI da imobiliária</span></li>
+        <li><b>Empreendedoras</b><span>como a empresa se apresenta no Google</span></li>
+      </ul>
+      <p style="margin-top:34px"><a class="link" href="https://instagram.com/brunarocha_imoveis" target="_blank" rel="noopener">Ver @brunarocha_imoveis no Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-navy on-dark" id="anunciar">
+  <div class="wrap anun">
+    <div>
+      <p class="eyebrow">Para proprietários</p>
+      <h2>Anuncie seu imóvel <em>com a BRAS</em></h2>
+      <p class="lead">Conte sobre o imóvel que você quer vender ou alugar. A mensagem chega pronta no WhatsApp da imobiliária.</p>
+      <ol class="passos">
+        <li>Você envia os dados do imóvel por aqui.</li>
+        <li>A BRAS avalia e combina os próximos passos com você.</li>
+        <li>O imóvel é apresentado a quem está procurando.</li>
+      </ol>
+    </div>
+    <form class="form" id="formAnun" novalidate>
+      <div class="f"><label for="aNome">Seu nome</label><input id="aNome" name="nome" autocomplete="name" required><span class="erro" id="eNome"></span></div>
+      <div class="f"><label for="aFone">WhatsApp</label><input id="aFone" name="fone" inputmode="tel" autocomplete="tel" required><span class="erro" id="eFone"></span></div>
+      <div class="f"><label for="aFin">Finalidade</label><select id="aFin" name="fin"><option>Vender</option><option>Alugar</option></select></div>
+      <div class="f"><label for="aTipo">Tipo</label><select id="aTipo" name="tipo"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Ponto comercial</option><option>Outro</option></select></div>
+      <div class="f full"><label for="aBairro">Bairro ou condomínio</label><input id="aBairro" name="bairro"></div>
+      <div class="f full"><label for="aMsg">Sobre o imóvel</label><textarea id="aMsg" name="msg" placeholder="Quartos, área, valor pretendido"></textarea></div>
+      <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="bg-paper" id="duvidas">
+  <div class="wrap faq">
+    <div>
+      <p class="eyebrow">Dúvidas</p>
+      <h2>Antes de <em>visitar</em></h2>
+    </div>
+    <div>
+      <details><summary>Como agendo uma visita?</summary><div class="resp">Abra o imóvel no site e toque em “Agendar visita”. A mensagem vai com o nome do imóvel, e a corretora combina o dia e o horário com você.</div></details>
+      <details><summary>Os imóveis aceitam financiamento?</summary><div class="resp">Depende de cada imóvel. Os que aceitam estão indicados na página do imóvel; para os demais, pergunte no WhatsApp.</div></details>
+      <details><summary>Quais documentos separar para comprar?</summary><div class="resp">Costumam ser pedidos:<ul><li>RG e CPF (ou CNH) de quem compra e do cônjuge</li><li>Certidão de nascimento ou de casamento</li><li>Comprovante de residência atualizado</li><li>Comprovantes de renda, no financiamento</li><li>Carteira de trabalho e extrato do FGTS, se for usar o FGTS</li></ul>Cada banco pode pedir algo a mais; a corretora confirma o que vale para o seu caso.</div></details>
+      <details><summary>Quero vender meu imóvel. Como funciona?</summary><div class="resp">Envie os dados pela seção Anunciar ou pelo WhatsApp. A BRAS avalia, apresenta o imóvel a quem procura e acompanha a negociação.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap cont">
+    <div>
+      <p class="eyebrow">Contato</p>
+      <h2>Visite a <em>BRAS Imobi</em></h2>
+      <dl class="dl">
+        <div><dt>Endereço</dt><dd>Rua Jornalista Fernando Barreto, 120<br>Centro, Jequié · BA</dd></div>
+        <div><dt>Horário</dt><dd>Segunda a sexta, 8h às 17h<br>Sábado, 9h às 11h30</dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="link js-zap" href="#contato">(71) 99188-7403</a></dd></div>
+        <div><dt>Instagram</dt><dd><a class="link" href="https://instagram.com/bras_imobi" target="_blank" rel="noopener">@bras_imobi</a></dd></div>
+      </dl>
+      <div class="acoes" style="margin-top:34px">
+        <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&query=BRAS%20Imobi%20Jequi%C3%A9%20BA" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe title="Mapa da BRAS Imobi em Jequié" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=BRAS%20Imobi%20Jequi%C3%A9%20BA&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#inicio"><b>BRAS</b><span>IMOBI</span></a>
+      <p style="margin-top:20px">Imobiliária em Jequié, Bahia · CRECI PJ 3361</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#imoveis">Imóveis</a><a href="#anunciar">Anunciar</a><a href="#contato">Contato</a>
+      <a href="https://instagram.com/bras_imobi" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn btn-line" style="color:var(--ivory)" href="#imoveis">Ver imóveis</a>
+  <a class="btn btn-gold js-zap" href="#contato">WhatsApp</a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+  <div class="m-top"><div class="wrap">
+    <span class="brand"><b>BRAS</b><span>IMOBI</span></span>
+    <button class="fechar" id="mFechar">Fechar</button>
+  </div></div>
+  <div class="wrap m-body">
+    <div class="galeria">
+      <div class="principal">
+        <img id="mFoto" alt="">
+        <button class="seta ant" id="mAnt" aria-label="Foto anterior">‹</button>
+        <button class="seta prox" id="mProx" aria-label="Próxima foto">›</button>
+      </div>
+      <div class="thumbs" id="mThumbs"></div>
+    </div>
+    <div class="m-info" id="mInfo"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   IMÓVEIS: para incluir, copie um bloco e troque os dados.
+   op: "venda" ou "aluguel". fotos: arquivos da pasta img/ (a primeira é a capa).
+   Sem foto: deixe fotos:[] e preencha "destaque" (ex.: "200 m²").
+   ===================================================================== */
+const ZAP = "5571991887403";
+const IMOVEIS = [
+ {cod:"01", op:"venda", tipo:"Casa", titulo:"Casa com piscina privativa", local:"Red Ville", preco:"R$ 510.000",
+  dados:["3 quartos, sendo 1 suíte com closet","Piscina privativa","Área gourmet com churrasqueira","Móveis planejados em todos os cômodos","Sala de estar e jantar integradas","Apta a financiamento bancário"],
+  desc:"Casa com acabamento refinado e ambientes muito iluminados: cozinha moderna com planejados, área de luz e lavanderia.",
+  fotos:["redville-varanda","redville-piscina","redville-gourmet","redville-sala","redville-cozinha","redville-entrada","redville-lateral","redville-garagem"]},
+ {cod:"02", op:"aluguel", tipo:"Casa", titulo:"Casa semi mobiliada no Alvorada Garden", local:"Cond. Jardim Alvorada · Vila Rodoviária", preco:"R$ 4.800/mês", precoNota:"condomínio e energia",
+  dados:["4 quartos, sendo 1 suíte","2 banheiros sociais","Planejados e ar-condicionado","Energia solar","Varanda, jardim e garagem"],
+  desc:"Casa em condomínio, com sala, cozinha, área de serviço e área externa com jardim. Energia solar com pagamento da taxa mínima de energia.",
+  fotos:["alvorada-fachada","alvorada-piscina","alvorada-gourmet","alvorada-sala","alvorada-estar"]},
+ {cod:"03", op:"venda", tipo:"Casa", titulo:"Casa térrea no Urbis IV", local:"Caminho 35 · Jequiezinho", preco:"R$ 220.000", precoAntigo:"R$ 240.000",
+  dados:["2 quartos","Sala ampla e cozinha espaçosa","Garagem coberta","Quintal amplo e corredor lateral","Documentação regularizada","Aceita financiamento bancário"],
+  desc:"Casa com ambientes amplos e bem distribuídos, com redução de R$ 20 mil no valor de venda.",
+  fotos:["urbis-sala","urbis-cozinha","urbis-corredor"]},
+ {cod:"04", op:"aluguel", tipo:"Ponto comercial", titulo:"Ponto comercial de 340 m²", local:"Rua Francisco Alves Meira · Centro", preco:"R$ 8.000/mês",
+  dados:["340 m² de área total","170 m² no térreo e 170 m² no pavimento superior","Ideal para lojas e grandes operações"],
+  desc:"Ambientes amplos e versáteis, com boa visibilidade comercial no Centro.",
+  fotos:["ponto-fachada","ponto-salao"]},
+ {cod:"05", op:"venda", tipo:"Casa", titulo:"Casa com piscina no Sun Ville 2", local:"Sun Ville 2", preco:"R$ 400.000",
+  dados:["3 quartos","2 banheiros","Garagem para 2 carros","Cozinha com planejados","Piscina e churrasqueira"],
+  desc:"", fotos:["casa-sun-ville"]},
+ {cod:"06", op:"venda", tipo:"Terreno", titulo:"Terreno no Loteamento SunVille II", local:"SunVille II", preco:"R$ 70.000",
+  dados:["10 x 20 m, 200 m²","Topografia plana","Documentos em dia"],
+  desc:"Terreno para construir a casa do seu jeito ou para investir.", fotos:[], destaque:"200", unidade:"m²"},
+ {cod:"07", op:"aluguel", tipo:"Loja", titulo:"Loja na Avenida Rio Branco", local:"Av. Rio Branco", preco:"R$ 3.200/mês",
+  dados:["35 m²"], desc:"", fotos:["loja-rio-branco"]},
+ {cod:"08", op:"aluguel", tipo:"Casa", titulo:"Casa para moradia ou comércio", local:"Região central", preco:"R$ 3.000/mês",
+  dados:["3 quartos, sendo 1 suíte","Quintal grande"], desc:"", fotos:["casa-moradia-comercio"]}
+];
+const DESTAQUE = "01";
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = n => "img/"+n+".webp";
+const zap = m => "https://wa.me/"+ZAP+"?text="+encodeURIComponent(m);
+const slug = i => (i.titulo+" "+i.local.split("·")[0]).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const url = i => location.origin+location.pathname+"#"+slug(i);
+const opTxt = i => i.op==="venda" ? "Venda" : "Locação";
+const msgVisita = i => `Olá, BRAS Imobi! Vi no site o imóvel "${i.titulo}" (${i.local}) e gostaria de agendar uma visita. ${url(i)}`;
+const precoHTML = i => `${i.precoAntigo?`<s>${esc(i.precoAntigo)}</s>`:""}${esc(i.preco)}`;
+
+$$(".js-zap").forEach(a=>{a.href=zap("Olá, BRAS Imobi! Vim pelo site e gostaria de falar sobre imóveis.");a.target="_blank";a.rel="noopener"});
+$("#zapLanc").href = zap("Olá, BRAS Imobi! Quero conhecer as condições do lançamento Torre C | Clube Moradas.");
+$("#zapLanc").target="_blank"; $("#zapLanc").rel="noopener";
+$("#nImoveis").textContent = IMOVEIS.length;
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)}
+async function copiar(i){
+  const u=url(i);
+  try{await navigator.clipboard.writeText(u);toast("Link copiado. É só colar no Instagram ou no WhatsApp.")}
+  catch(e){prompt("Copie o link do imóvel:",u)}
+}
+async function compartilhar(i){
+  if(navigator.share){try{await navigator.share({title:i.titulo+" · BRAS Imobi",text:i.titulo+" · "+i.preco,url:url(i)})}catch(e){}}
+  else copiar(i);
+}
+
+/* header */
+const top=$("#top");
+const onScroll=()=>top.classList.toggle("solid",scrollY>40);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const menu=$("#menu"), mb=$(".menu-btn");
+const abreMenu=on=>{menu.classList.toggle("on",on);mb.setAttribute("aria-expanded",on);mb.setAttribute("aria-label",on?"Fechar menu":"Abrir menu");document.body.style.overflow=on?"hidden":""};
+mb.onclick=()=>abreMenu(true);
+$("[data-fecha-menu]").onclick=()=>abreMenu(false);
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>abreMenu(false)));
+
+/* destaque */
+(function(){
+  const i=IMOVEIS.find(x=>x.cod===DESTAQUE);
+  $("#destFotos").innerHTML=i.fotos.slice(0,3).map((f,k)=>`<button aria-label="Abrir foto ${k+1} de ${esc(i.titulo)}" data-k="${k}"><img src="${img(f)}" alt="${esc(i.titulo)}, ${esc(i.local)}" loading="lazy"></button>`).join("");
+  $("#destFotos").querySelectorAll("button").forEach(b=>b.onclick=()=>abrir(i,+b.dataset.k));
+  $("#destInfo").innerHTML=`<p class="eyebrow">Em destaque · ${opTxt(i)}</p>
+    <h2>${esc(i.titulo)} no <em>${esc(i.local)}</em></h2>
+    <p class="preco"><small>Valor</small>${precoHTML(i)}</p>
+    <ul class="specs">${i.dados.slice(0,5).map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+    <div class="acoes"><button class="btn btn-navy" id="destVer">Ver todas as fotos</button>
+    <a class="btn btn-line" href="${zap(msgVisita(i))}" target="_blank" rel="noopener">Agendar visita</a></div>`;
+  $("#destVer").onclick=()=>abrir(i,0);
+})();
+
+/* portfólio */
+let filtro={op:"todos",tipo:"",q:""};
+const tipos=[...new Set(IMOVEIS.map(i=>i.tipo))];
+$("#fTipo").innerHTML+=tipos.map(t=>`<option>${esc(t)}</option>`).join("");
+const norm=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function card(i){
+  const capa=i.fotos.length
+    ?`<img src="${img(i.fotos[0])}" alt="${esc(i.titulo)}, ${esc(i.local)}" loading="lazy">`
+    :`<div class="ft-type" style="height:100%"><p>${esc(i.tipo)} · ${esc(i.local)}</p><div class="big">${esc(i.destaque)}<small>${esc(i.unidade||"")}</small></div><p>${esc(i.dados[0])}</p></div>`;
+  return `<button class="card" data-cod="${i.cod}" aria-label="Ver ${esc(i.titulo)}, ${esc(i.preco)}">
+    <div class="ft">${capa}<span class="tag ${i.op==="aluguel"?"alug":""}">${opTxt(i)}</span></div>
+    <div class="info"><p class="loc">${esc(i.local)}</p><h3>${esc(i.titulo)}</h3>
+    <div class="pr"><b>${esc(i.preco)}</b><span>${esc(i.dados[0])}</span></div></div></button>`;
+}
+function render(){
+  const q=norm(filtro.q);
+  const lista=IMOVEIS.filter(i=>(filtro.op==="todos"||i.op===filtro.op)&&(!filtro.tipo||i.tipo===filtro.tipo)&&(!q||norm(i.titulo+" "+i.local+" "+i.tipo).includes(q)));
+  $("#grid").innerHTML=lista.length?lista.map(card).join(""):`<p class="vazio">Nenhum imóvel com esse filtro agora. <a class="link" href="${zap("Olá, BRAS Imobi! Estou procurando um imóvel: "+filtro.q)}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></p>`;
+  $("#count").textContent=lista.length+(lista.length===1?" imóvel":" imóveis");
+  $$("#grid .card").forEach(c=>c.onclick=()=>abrir(IMOVEIS.find(x=>x.cod===c.dataset.cod),0));
+}
+$$(".chip").forEach(c=>c.onclick=()=>{filtro.op=c.dataset.f;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));render()});
+$("#fTipo").onchange=e=>{filtro.tipo=e.target.value;render()};
+$("#fBusca").oninput=e=>{filtro.q=e.target.value;render()};
+render();
+
+/* busca do topo */
+let opHero="venda";
+$$(".seg button").forEach(b=>b.onclick=()=>{opHero=b.dataset.op;$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("#buscaHero").onsubmit=e=>{
+  e.preventDefault();
+  filtro.op=opHero;filtro.q=$("#qHero").value;$("#fBusca").value=filtro.q;
+  $$(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===opHero));
+  render();$("#imoveis").scrollIntoView({behavior:"smooth"});
+};
+
+/* detalhe do imóvel */
+let atual=null,k=0,voltarFoco=null;
+function foto(n){
+  const f=atual.fotos; if(!f.length)return;
+  k=(n+f.length)%f.length;
+  $("#mFoto").src=img(f[k]);$("#mFoto").alt=`${atual.titulo}, foto ${k+1} de ${f.length}`;
+  $$("#mThumbs button").forEach((b,j)=>b.setAttribute("aria-current",j===k));
+}
+function abrir(i,n=0,doHash=false){
+  atual=i;voltarFoco=document.activeElement;
+  const temFoto=i.fotos.length>0;
+  $(".galeria").style.display=temFoto?"":"none";$(".m-body").style.gridTemplateColumns=temFoto?"":"minmax(0,680px)";
+  $("#mThumbs").innerHTML=i.fotos.map((f,j)=>`<button aria-label="Foto ${j+1}"><img src="${img(f)}" alt="" loading="lazy"></button>`).join("");
+  $$("#mThumbs button").forEach((b,j)=>b.onclick=()=>foto(j));
+  $("#mAnt").style.display=$("#mProx").style.display=i.fotos.length>1?"":"none";
+  $("#mInfo").innerHTML=`<p class="eyebrow">${opTxt(i)} · ${esc(i.tipo)}</p>
+    <h2 id="mTitulo">${esc(i.titulo)}</h2>
+    <p class="loc" style="color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:13px">${esc(i.local)} · Jequié</p>
+    <p class="preco" style="margin-top:22px"><small>${i.op==="venda"?"Valor de venda":"Aluguel"}</small>${precoHTML(i)}</p>
+    ${i.precoNota?`<p class="aviso">Valor com ${esc(i.precoNota)}.</p>`:""}
+    <ul class="specs">${i.dados.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+    ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:""}
+    <div class="acoes">
+      <a class="btn btn-gold" href="${zap(msgVisita(i))}" target="_blank" rel="noopener">Agendar visita pelo WhatsApp</a>
+      <button class="btn btn-line" id="mCopiar">Copiar link do imóvel</button>
+      <button class="btn btn-line" id="mShare">Compartilhar</button>
+    </div>`;
+  $("#mCopiar").onclick=()=>copiar(i);$("#mShare").onclick=()=>compartilhar(i);
+  foto(n);
+  $("#modal").classList.add("on");$("#modal").scrollTop=0;document.body.style.overflow="hidden";
+  if(!doHash&&location.hash!=="#"+slug(i))history.pushState(null,"","#"+slug(i));
+  document.title=i.titulo+" · BRAS Imobi";
+  $("#mFechar").focus();
+}
+const TITULO=document.title;
+function fechar(semHist){
+  if(!$("#modal").classList.contains("on"))return;
+  $("#modal").classList.remove("on");document.body.style.overflow="";document.title=TITULO;
+  if(!semHist)history.pushState(null,"",location.pathname+location.search+"#imoveis");
+  if(voltarFoco&&voltarFoco.focus)voltarFoco.focus();
+}
+$("#mFechar").onclick=()=>fechar();
+$("#mAnt").onclick=()=>foto(k-1);$("#mProx").onclick=()=>foto(k+1);
+addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("on"))return;
+  if(e.key==="Escape")fechar();if(e.key==="ArrowLeft")foto(k-1);if(e.key==="ArrowRight")foto(k+1);
+});
+let tx=0;$("#mFoto").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+$("#mFoto").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)foto(k+(d<0?1:-1))});
+function rota(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const i=IMOVEIS.find(x=>slug(x)===h);
+  if(i)abrir(i,0,true);else fechar(true);
+}
+addEventListener("popstate",rota);addEventListener("hashchange",rota);rota();
+
+/* anunciar */
+$("#formAnun").onsubmit=e=>{
+  e.preventDefault();
+  const n=$("#aNome").value.trim(),f=$("#aFone").value.replace(/\D/g,"");
+  $("#eNome").textContent=n?"":"Escreva seu nome.";
+  $("#eFone").textContent=f.length>=10?"":"Escreva o WhatsApp com DDD.";
+  if(!n||f.length<10){(n?$("#aFone"):$("#aNome")).focus();return}
+  const m=`Olá, BRAS Imobi! Quero ${$("#aFin").value.toLowerCase()} meu imóvel.\nNome: ${n}\nWhatsApp: ${$("#aFone").value}\nTipo: ${$("#aTipo").value}\nBairro: ${$("#aBairro").value||"-"}\nSobre o imóvel: ${$("#aMsg").value||"-"}`;
+  window.open(zap(m),"_blank","noopener");
+};
+["#aNome","#aFone"].forEach(s=>$(s).addEventListener("input",()=>$(s.replace("#a","#e")).textContent=""));
+</script>
+</body>
+</html>
