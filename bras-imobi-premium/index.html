@@ -24,7 +24,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--ivory);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -169,14 +169,17 @@ section{padding:clamp(64px,8vw,112px) 0}
 
 
 /* avaliações */
-.aval{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,6vw,96px)}
-.nota{font-family:var(--serif);font-size:clamp(120px,15vw,200px);line-height:.85;color:var(--navy)}
-.nota-s{margin:18px 0 6px;font-size:22px}
+#avaliacoes{padding:clamp(48px,5.5vw,76px) 0}
+.aval{display:grid;grid-template-columns:.6fr 1.4fr;gap:clamp(28px,5vw,72px);align-items:center}
+.nota-l{display:flex;align-items:baseline;gap:14px;margin-top:14px}
+.nota{font-family:var(--serif);font-size:clamp(64px,6.5vw,88px);line-height:.9;color:var(--navy)}
+.nota-s{font-size:18px}
+.aval .lead{font-size:16px;margin-top:8px}
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
-.quotes figure{padding:30px 30px 30px 0;border-bottom:1px solid var(--line)}
-.quotes figure:nth-child(even){padding:30px 0 30px 30px;border-left:1px solid var(--line)}
-.quotes blockquote{font-family:var(--serif);font-size:23px;line-height:1.32;font-style:italic;color:var(--ink)}
-.quotes figcaption{margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.quotes figure{padding:18px 22px 18px 0;border-bottom:1px solid var(--line)}
+.quotes figure:nth-child(even){padding:18px 0 18px 22px;border-left:1px solid var(--line)}
+.quotes blockquote{font-family:var(--serif);font-size:18px;line-height:1.35;font-style:italic;color:var(--ink)}
+.quotes figcaption{margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* quem */
 .quem{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
@@ -298,7 +301,7 @@ footer a:hover{color:var(--gold-l)}
   .filtros input,.filtros select{flex:1 1 100%;width:100%}
   .count{margin-top:-36px}
   .quotes{grid-template-columns:1fr}
-  .quotes figure,.quotes figure:nth-child(even){padding:26px 0;border-left:0}
+  .quotes figure,.quotes figure:nth-child(even){padding:16px 0;border-left:0}
   .fatos{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
   .form .btn{width:100%}
@@ -418,10 +421,9 @@ footer a:hover{color:var(--gold-l)}
   <div class="wrap aval">
     <div>
       <p class="eyebrow">Avaliações no Google</p>
-      <p class="nota" aria-label="Nota 5,0 de 5">5,0</p>
-      <p class="nota-s stars" aria-hidden="true">★★★★★</p>
+      <div class="nota-l"><p class="nota" aria-label="Nota 5,0 de 5">5,0</p><p class="nota-s stars" aria-hidden="true">★★★★★</p></div>
       <p class="lead">13 avaliações, todas com nota máxima.</p>
-      <p style="margin-top:26px"><a class="link" href="https://www.google.com/maps/search/?api=1&query=BRAS%20Imobi%20Jequi%C3%A9%20BA" target="_blank" rel="noopener">Ler todas no Google</a></p>
+      <p style="margin-top:16px"><a class="link" href="https://www.google.com/maps/search/?api=1&query=BRAS%20Imobi%20Jequi%C3%A9%20BA" target="_blank" rel="noopener">Ler todas no Google</a></p>
     </div>
     <div class="quotes">
       <figure><blockquote>“Atendimento ótimo, atenciosa, ágil, respondia sempre rápido.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
